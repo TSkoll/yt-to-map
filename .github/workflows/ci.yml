@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and run unit tests
+        run: npm run check
+
+  hygiene:
+    name: Package hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Python helper syntax
+        run: python -m py_compile runtime/python/inspect_map.py runtime/python/probe_runtime.py
+
+      - name: Verify packed package contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm pack --dry-run > pack-output.txt 2>&1
+          cat pack-output.txt
+
+          required=(
+            "src/index.ts"
+            "src/tools.ts"
+            "src/core/generate.ts"
+            "skill/osu-map-generator/SKILL.md"
+            "runtime/manifest.json"
+            "runtime/descriptors.json"
+            "runtime/python/inspect_map.py"
+            "runtime/python/probe_runtime.py"
+            "README.md"
+            "LICENSE"
+          )
+          for path in "${required[@]}"; do
+            if ! grep -Fq "$path" pack-output.txt; then
+              echo "::error::npm pack output is missing required file: $path"
+              exit 1
+            fi
+          done
+
+          forbidden=(
+            "test/"
+            "node_modules/"
+            "scripts/update-descriptors.mjs"
+            ".github/"
+          )
+          for path in "${forbidden[@]}"; do
+            if grep -Fq "$path" pack-output.txt; then
+              echo "::error::npm pack output unexpectedly contains: $path"
+              exit 1
+            fi
+          done
+
+          echo "Package contents verified."

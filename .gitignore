@@ -3,3 +3,5 @@ dist/
 *.tgz
 .opencode-test/
 coverage/
+__pycache__/
+*.pyc

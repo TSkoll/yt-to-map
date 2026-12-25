@@ -281,6 +281,8 @@ Plugin tools called through Code Mode check custom OpenCode permission actions:
 
 ## Development
 
+Development and tests require **Node.js 22.19+**. CI runs the typecheck and unit tests on Windows and Linux with Node 22 and 24, plus a package-hygiene job.
+
 ```sh
 npm install
 npm run check      # TypeScript typecheck + unit tests

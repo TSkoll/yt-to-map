@@ -149,8 +149,14 @@ function makeSettings(overrides: Partial<ResolvedSettings> = {}): ResolvedSettin
 }
 
 test("Hydra quoting, paths and list formatting", () => {
-  assert.equal(toHydraPath("C:\\maps\\audio.mp3"), "C:/maps/audio.mp3");
-  assert.equal(toHydraPath("C:\\a b\\c.mp3"), "C:/a b/c.mp3");
+  const forward = (p: string) => p.replace(/\\/g, "/");
+  assert.equal(toHydraPath(path.join("maps", "audio.mp3")), forward(path.resolve(path.join("maps", "audio.mp3"))));
+  assert.equal(toHydraPath(path.join("a b", "c.mp3")), forward(path.resolve(path.join("a b", "c.mp3"))));
+  if (process.platform === "win32") {
+    // Windows drive paths are normalized to forward slashes for Hydra.
+    assert.equal(toHydraPath("C:\\maps\\audio.mp3"), "C:/maps/audio.mp3");
+    assert.equal(toHydraPath("C:\\a b\\c.mp3"), "C:/a b/c.mp3");
+  }
   assert.equal(hydraQuote('He said "hi"'), `'He said "hi"'`);
   assert.equal(hydraQuote("it's fine"), `"it's fine"`);
   assert.equal(hydraQuote(`it's "fine"`), `"it's \\"fine\\""`);
@@ -159,6 +165,9 @@ test("Hydra quoting, paths and list formatting", () => {
   // A trailing backslash cannot precede Hydra's closing quote; it is trimmed.
   assert.equal(hydraQuote("abc\\"), `'abc'`);
 
+  const audioPath = path.join("jobs", "input", "audio file.mp3");
+  const outputPath = path.join("jobs", "output");
+  const backgroundPath = path.join("jobs", "input", "thumbnail.jpg");
   const built = buildHydraArgs({
     settings: makeSettings({
       descriptors: ["skillset/tech", "jumps/wide"],
@@ -174,18 +183,18 @@ test("Hydra quoting, paths and list formatting", () => {
       superTiming: true,
       tags: ["my tag", "ai-generated"],
     }),
-    audioPath: "C:/jobs/input/audio file.mp3",
-    outputPath: "C:/jobs/output",
+    audioPath,
+    outputPath,
     title: 'Title "Quoted"',
     artist: "Artist",
-    backgroundPath: "C:/jobs/input/thumbnail.jpg",
+    backgroundPath,
     previewTime: 30000,
     year: 2020,
   });
 
   const arg = (key: string) => built.args.find((a) => a.startsWith(`${key}=`));
-  assert.equal(arg("audio_path"), "audio_path='C:/jobs/input/audio file.mp3'");
-  assert.equal(arg("output_path"), "output_path='C:/jobs/output'");
+  assert.equal(arg("audio_path"), `audio_path=${hydraQuote(toHydraPath(audioPath))}`);
+  assert.equal(arg("output_path"), `output_path=${hydraQuote(toHydraPath(outputPath))}`);
   assert.equal(arg("gamemode"), "gamemode=0");
   assert.equal(arg("difficulty"), "difficulty=7");
   assert.equal(arg("year"), "year=2020");
@@ -195,7 +204,7 @@ test("Hydra quoting, paths and list formatting", () => {
   assert.equal(arg("negative_descriptors"), `negative_descriptors=['skillset/streams']`);
   assert.equal(arg("cfg_scale"), "cfg_scale=1.5");
   assert.equal(arg("title"), `title='Title "Quoted"'`);
-  assert.equal(arg("background"), "background='C:/jobs/input/thumbnail.jpg'");
+  assert.equal(arg("background"), `background=${hydraQuote(toHydraPath(backgroundPath))}`);
   assert.equal(arg("preview_time"), "preview_time=30000");
   assert.equal(arg("export_osz"), "export_osz=true");
   assert.equal(arg("circle_size"), "circle_size=4.2");
