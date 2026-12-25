@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "mapperatorinator": {
+    "repo": "OliBomby/Mapperatorinator",
+    "commit": "da400e6aa72328a3180d8c638f104b6a86088e2a",
+    "archiveUrl": "https://github.com/OliBomby/Mapperatorinator/archive/da400e6aa72328a3180d8c638f104b6a86088e2a.tar.gz",
+    "model": "OliBomby/Mapperatorinator-v32",
+    "modelVersion": "Mapperatorinator V32"
+  },
+  "python": {
+    "mapperatorinator": "3.10",
+    "ytdlp": "3.12"
+  },
+  "torch": {
+    "version": "2.10.0",
+    "torchaudioVersion": "2.10.0",
+    "indexUrl": "https://download.pytorch.org/whl/cu130"
+  },
+  "uv": {
+    "version": "0.14.0",
+    "assets": {
+      "win32-x64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip",
+        "sha256": "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f",
+        "archive": "zip"
+      },
+      "linux-x64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9",
+        "archive": "tar.gz"
+      }
+    }
+  },
+  "deno": {
+    "version": "2.9.10",
+    "assets": {
+      "win32-x64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip",
+        "sha256": "a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d"
+      },
+      "linux-x64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip",
+        "sha256": "8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63"
+      }
+    }
+  },
+  "ytdlp": {
+    "spec": "yt-dlp[default]"
+  }
+}

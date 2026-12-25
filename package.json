@@ -1,0 +1,40 @@
+{
+  "name": "opencode-mapperatorinator",
+  "version": "0.1.0",
+  "description": "Generate local osu! beatmaps from YouTube or audio with Mapperatorinator, directly from OpenCode.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TSkoll/yt-to-map.git"
+  },
+  "homepage": "https://github.com/TSkoll/yt-to-map#readme",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "skill",
+    "runtime",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "update-descriptors": "node scripts/update-descriptors.mjs"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.7",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

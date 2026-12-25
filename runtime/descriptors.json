@@ -1,0 +1,1705 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "OliBomby/Mapperatorinator",
+    "commit": "da400e6aa72328a3180d8c638f104b6a86088e2a",
+    "path": "datasets/tags_2026.json",
+    "model": "OliBomby/Mapperatorinator-v32",
+    "note": "Exact V32 descriptor vocabulary; descriptions from osu! user tags metadata in the pinned Mapperatorinator repository."
+  },
+  "count": 122,
+  "tags": [
+    {
+      "name": "additions/combo colours",
+      "group": "additions",
+      "label": "combo colours",
+      "description": "Maps that adjust combo colours in conjunction with variations in the song, also referred to as colourhax.",
+      "descriptions": {
+        "osu": "Maps that adjust combo colours in conjunction with variations in the song, also referred to as colourhax."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "additions/custom skin",
+      "group": "additions",
+      "label": "custom skin",
+      "description": "Utilizes custom skin elements and graphics.",
+      "descriptions": {
+        "osu": "Utilizes custom skin elements and graphics.",
+        "taiko": "Utilizes custom skin elements and graphics.",
+        "catch": "Utilizes custom skin elements and graphics.",
+        "mania": "Utilizes custom skin elements and graphics."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "additions/hitsounds",
+      "group": "additions",
+      "label": "hitsounds",
+      "description": "A map that makes use of non-default hitsound samplesets.",
+      "descriptions": {
+        "taiko": "A map that makes use of non-default hitsound samplesets."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "additions/keysounds",
+      "group": "additions",
+      "label": "keysounds",
+      "description": "Contains hitsounds that use various pitched samples to create a melody, typically following one within the song.",
+      "descriptions": {
+        "osu": "Contains hitsounds that use various pitched samples to create a melody, typically following one within the song.",
+        "taiko": "Contains hitsounds that use various pitched samples to create a melody, typically following one within the song.",
+        "catch": "Contains hitsounds that use various pitched samples to create a melody, typically following one within the song.",
+        "mania": "Contains hitsounds that use various pitched samples to create a melody, typically following one within the song."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "context/custom song",
+      "group": "context",
+      "label": "custom song",
+      "description": "Maps a song made specifically for the map. This includes songs created for a mapping contest which the map participated in.",
+      "descriptions": {
+        "osu": "Maps a song made specifically for the map. This includes songs created for a mapping contest which the map participated in.",
+        "taiko": "Maps a song made specifically for the map. This includes songs created for a mapping contest which the map participated in.",
+        "catch": "Maps a song made specifically for the map. This includes songs created for a mapping contest which the map participated in.",
+        "mania": "Maps a song made specifically for the map. This includes songs created for a mapping contest which the map participated in."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "context/mapping contest",
+      "group": "context",
+      "label": "mapping contest",
+      "description": "An entry for a mapping contest.",
+      "descriptions": {
+        "osu": "An entry for a mapping contest.",
+        "taiko": "An entry for a mapping contest.",
+        "catch": "An entry for a mapping contest.",
+        "mania": "An entry for a mapping contest."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "context/tournament custom",
+      "group": "context",
+      "label": "tournament custom",
+      "description": "A map created for a playing tournament.",
+      "descriptions": {
+        "osu": "A map created for a playing tournament.",
+        "taiko": "A map created for a playing tournament.",
+        "catch": "A map created for a playing tournament.",
+        "mania": "A map created for a playing tournament."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/chaotic",
+      "group": "expression",
+      "label": "chaotic",
+      "description": "Unpredictable map design, often testing unusual skillsets.",
+      "descriptions": {
+        "osu": "Unpredictable map design, often testing unusual skillsets."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "expression/conceptual",
+      "group": "expression",
+      "label": "conceptual",
+      "description": "Distinct map design choices that do not follow ordinary mapping conventions, typically to creatively express part of a song.",
+      "descriptions": {
+        "osu": "Distinct map design choices that do not follow ordinary mapping conventions, typically to creatively express part of a song.",
+        "taiko": "Distinct map design choices that do not follow ordinary mapping conventions, typically to creatively express part of a song.",
+        "catch": "Distinct map design choices that do not follow ordinary mapping conventions, typically to creatively express part of a song.",
+        "mania": "Distinct map design choices that do not follow ordinary mapping conventions, typically to creatively express part of a song."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/difficulty spike",
+      "group": "expression",
+      "label": "difficulty spike",
+      "description": "Contains a sudden and significant increase in challenge within the map's gameplay.",
+      "descriptions": {
+        "osu": "Contains a sudden and significant increase in challenge within the map's gameplay.",
+        "taiko": "Contains a sudden and significant increase in challenge within the map's gameplay.",
+        "catch": "Contains a sudden and significant increase in challenge within the map's gameplay.",
+        "mania": "Contains a sudden and significant increase in challenge within the map's gameplay."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/high contrast",
+      "group": "expression",
+      "label": "high contrast",
+      "description": "Uses flashy ideas to follow changes in the music, creating stark differences between different sections of the song.",
+      "descriptions": {
+        "osu": "Uses flashy ideas to follow changes in the music, creating stark differences between different sections of the song.",
+        "taiko": "Uses flashy ideas to follow changes in the music, creating stark differences between different sections of the song.",
+        "catch": "Uses flashy ideas to follow changes in the music, creating stark differences between different sections of the song.",
+        "mania": "Uses flashy ideas to follow changes in the music, creating stark differences between different sections of the song."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/improvisation",
+      "group": "expression",
+      "label": "improvisation",
+      "description": "",
+      "descriptions": {
+        "osu": "Uses patterns that do not correspond to sounds in the music, often using hitsounds to add sounds in.",
+        "taiko": "A map that's based on full improvisation that works as additional layer to the song."
+      },
+      "modes": [
+        "osu",
+        "taiko"
+      ]
+    },
+    {
+      "name": "expression/iNiS-style",
+      "group": "expression",
+      "label": "iNiS-style",
+      "description": "A style originating from the original DS games, recognizable by its emphasis on vocal rhythm, constant slider velocity, and easily understandable grid-snapped patterns.",
+      "descriptions": {
+        "osu": "A style originating from the original DS games, recognizable by its emphasis on vocal rhythm, constant slider velocity, and easily understandable grid-snapped patterns."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "expression/inspo",
+      "group": "expression",
+      "label": "inspo",
+      "description": "Maps that draw inspiration directly from other maps/mappers.",
+      "descriptions": {
+        "osu": "Maps that draw inspiration directly from other maps/mappers.",
+        "taiko": "Maps that draw inspiration directly from other maps/mappers.",
+        "catch": "Maps that draw inspiration directly from other maps/mappers.",
+        "mania": "Maps that draw inspiration directly from other maps/mappers."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/old-style revival",
+      "group": "expression",
+      "label": "old-style revival",
+      "description": "Emulates a style closely associated with early mapping, typically to pay homage or invoke nostalgia.",
+      "descriptions": {
+        "osu": "Emulates a style closely associated with early mapping, typically to pay homage or invoke nostalgia."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "expression/playfield usage",
+      "group": "expression",
+      "label": "playfield usage",
+      "description": "Includes deliberate use of the playfield within the map design.",
+      "descriptions": {
+        "osu": "Includes deliberate use of the playfield within the map design."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "expression/progression",
+      "group": "expression",
+      "label": "progression",
+      "description": "Contains a gradual advancement in difficulty or concept across the map.",
+      "descriptions": {
+        "osu": "Contains a gradual advancement in difficulty or concept across the map.",
+        "taiko": "Contains a gradual advancement in difficulty or concept across the map.",
+        "catch": "Contains a gradual advancement in difficulty or concept across the map.",
+        "mania": "Contains a gradual advancement in difficulty or concept across the map."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/repetition",
+      "group": "expression",
+      "label": "repetition",
+      "description": "Features the use of recognizable identical patterns or gameplay elements.",
+      "descriptions": {
+        "osu": "Features the use of recognizable identical patterns or gameplay elements.",
+        "taiko": "Features the use of recognizable identical patterns or gameplay elements.",
+        "catch": "Features the use of recognizable identical patterns or gameplay elements.",
+        "mania": "Features the use of recognizable identical patterns or gameplay elements."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "expression/simple",
+      "group": "expression",
+      "label": "simple",
+      "description": "Accessible and straightforward map design.",
+      "descriptions": {
+        "osu": "Accessible and straightforward map design.",
+        "taiko": "Accessible and straightforward map design.",
+        "catch": "Accessible and straightforward map design.",
+        "mania": "Accessible and straightforward map design."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/2B",
+      "group": "gimmick",
+      "label": "2B",
+      "description": "Includes gameplay elements with two or more objects placed simultaneously. The term originates from a Chinese transliteration of 'idiot'.",
+      "descriptions": {
+        "osu": "Includes gameplay elements with two or more objects placed simultaneously. The term originates from a Chinese transliteration of 'idiot'.",
+        "taiko": "Includes gameplay elements with two or more objects placed simultaneously. The term originates from a Chinese transliteration of 'idiot'.",
+        "catch": "Includes gameplay elements with two or more objects placed simultaneously. The term originates from a Chinese transliteration of 'idiot'.",
+        "mania": "Includes gameplay elements with two or more objects placed simultaneously. The term originates from a Chinese transliteration of 'idiot'."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/aspire",
+      "group": "gimmick",
+      "label": "aspire",
+      "description": "Uses glitches to provide gameplay or visual effects that are otherwise impossible to achieve, originating from the annual Aspire mapping contest.",
+      "descriptions": {
+        "osu": "Uses glitches to provide gameplay or visual effects that are otherwise impossible to achieve, originating from the annual Aspire mapping contest."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "gimmick/barlines",
+      "group": "gimmick",
+      "label": "barlines",
+      "description": "A map that makes use of barlines to enhance visuals or replace notes.",
+      "descriptions": {
+        "taiko": "A map that makes use of barlines to enhance visuals or replace notes."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "gimmick/circle only",
+      "group": "gimmick",
+      "label": "circle only",
+      "description": "Restricts object choice to circles only.",
+      "descriptions": {
+        "osu": "Restricts object choice to circles only."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "gimmick/delay",
+      "group": "gimmick",
+      "label": "delay",
+      "description": "Maps that feature high snap streams based on the song’s delayed sound effect.",
+      "descriptions": {
+        "mania": "Maps that feature high snap streams based on the song’s delayed sound effect."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/dodge the beat",
+      "group": "gimmick",
+      "label": "dodge the beat",
+      "description": "A map where the player needs to avoid every object.",
+      "descriptions": {
+        "catch": "A map where the player needs to avoid every object."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "gimmick/LN inverse",
+      "group": "gimmick",
+      "label": "LN inverse",
+      "description": "Maps that feature long note holds that emphasize constant holds and releases in quick succession. Most distinct feature of Inverse is the “negative spaces” in the patterning.",
+      "descriptions": {
+        "mania": "Maps that feature long note holds that emphasize constant holds and releases in quick succession. Most distinct feature of Inverse is the “negative spaces” in the patterning."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/long sliders",
+      "group": "gimmick",
+      "label": "long sliders",
+      "description": "A map that uses sliders for an extended period of time, having regular gameplay around catching juice drops and droplets instead of fruits.",
+      "descriptions": {
+        "catch": "A map that uses sliders for an extended period of time, having regular gameplay around catching juice drops and droplets instead of fruits."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "gimmick/memory",
+      "group": "gimmick",
+      "label": "memory",
+      "description": "A map designed around a memorization concept.",
+      "descriptions": {
+        "osu": "A map designed around a memorization concept.",
+        "taiko": "A map designed around a memorization concept.",
+        "catch": "A map designed around a memorization concept.",
+        "mania": "A map designed around a memorization concept."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/mirrored",
+      "group": "gimmick",
+      "label": "mirrored",
+      "description": "A map that features patterns that are mirrored on an axes in quick successions.",
+      "descriptions": {
+        "taiko": "A map that features patterns that are mirrored on an axes in quick successions."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "gimmick/ninja spinners",
+      "group": "gimmick",
+      "label": "ninja spinners",
+      "description": "Features spinners that are very short in duration.",
+      "descriptions": {
+        "osu": "Features spinners that are very short in duration."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "gimmick/no hyperdashes",
+      "group": "gimmick",
+      "label": "no hyperdashes",
+      "description": "A map that doesn’t use hyperdashes even if allowed for its respective difficulty.",
+      "descriptions": {
+        "catch": "A map that doesn’t use hyperdashes even if allowed for its respective difficulty."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "gimmick/playfield constraint",
+      "group": "gimmick",
+      "label": "playfield constraint",
+      "description": "Restricts object placement to a certain part of the playfield.",
+      "descriptions": {
+        "osu": "Restricts object placement to a certain part of the playfield."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "gimmick/reversed",
+      "group": "gimmick",
+      "label": "reversed",
+      "description": "A map using reversed patterns in a regularly consecutive manner.",
+      "descriptions": {
+        "taiko": "A map using reversed patterns in a regularly consecutive manner."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "gimmick/slider only",
+      "group": "gimmick",
+      "label": "slider only",
+      "description": "Restricts object choice to sliders only.",
+      "descriptions": {
+        "osu": "Restricts object choice to sliders only."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "gimmick/spinner-heavy",
+      "group": "gimmick",
+      "label": "spinner-heavy",
+      "description": "A map that features heavy usage of spinners.",
+      "descriptions": {
+        "catch": "A map that features heavy usage of spinners."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "gimmick/storyboard",
+      "group": "gimmick",
+      "label": "storyboard",
+      "description": "Includes a storyboard that changes how the map is played, usually by changing a map's visuals by using storyboard elements in place of showing the map's hitobjects.",
+      "descriptions": {
+        "osu": "Includes a storyboard that changes how the map is played, usually by changing a map's visuals by using storyboard elements in place of showing the map's hitobjects.",
+        "taiko": "Includes a storyboard that changes how the map is played, usually by changing a map's visuals by using storyboard elements in place of showing the map's hitobjects.",
+        "catch": "Includes a storyboard that changes how the map is played, usually by changing a map's visuals by using storyboard elements in place of showing the map's hitobjects.",
+        "mania": "Includes a storyboard that changes how the map is played, usually by changing a map's visuals by using storyboard elements in place of showing the map's hitobjects."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/tag",
+      "group": "gimmick",
+      "label": "tag",
+      "description": "Includes gameplay designed for the multiplayer tag mode, where multiple players complete a map co-operatively.",
+      "descriptions": {
+        "osu": "Includes gameplay designed for the multiplayer tag mode, where multiple players complete a map co-operatively.",
+        "taiko": "Includes gameplay designed for the multiplayer tag mode, where multiple players complete a map co-operatively.",
+        "catch": "Includes gameplay designed for the multiplayer tag mode, where multiple players complete a map co-operatively.",
+        "mania": "Includes gameplay designed for the multiplayer tag mode, where multiple players complete a map co-operatively."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/video",
+      "group": "gimmick",
+      "label": "video",
+      "description": "Employs patterning that closely references the included background video.",
+      "descriptions": {
+        "osu": "Employs patterning that closely references the included background video.",
+        "taiko": "Employs patterning that closely references the included background video.",
+        "catch": "Employs patterning that closely references the included background video.",
+        "mania": "Employs patterning that closely references the included background video."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "gimmick/yellow notes",
+      "group": "gimmick",
+      "label": "yellow notes",
+      "description": "A map featuring frequent use of extremely short sliders to simulate ghost notes.",
+      "descriptions": {
+        "taiko": "A map featuring frequent use of extremely short sliders to simulate ghost notes."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "jumps/back and forth",
+      "group": "jumps",
+      "label": "back and forth",
+      "description": "Frequent use of back and forth patterns.",
+      "descriptions": {
+        "osu": "Frequent use of back and forth patterns."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/cross-screen",
+      "group": "jumps",
+      "label": "cross-screen",
+      "description": "Frequent use of jumps with a lot of spacing, usually placed on opposite sides of the playfield.",
+      "descriptions": {
+        "osu": "Frequent use of jumps with a lot of spacing, usually placed on opposite sides of the playfield."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/freeform",
+      "group": "jumps",
+      "label": "freeform",
+      "description": "Frequent use of jumps without distinct patterning.",
+      "descriptions": {
+        "osu": "Frequent use of jumps without distinct patterning."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/linear",
+      "group": "jumps",
+      "label": "linear",
+      "description": "Patterns that require the player to move continuously in a straight or nearly straight line.",
+      "descriptions": {
+        "osu": "Patterns that require the player to move continuously in a straight or nearly straight line."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/sharp",
+      "group": "jumps",
+      "label": "sharp",
+      "description": "Patterns with heavy use of sharp angle movement.",
+      "descriptions": {
+        "osu": "Patterns with heavy use of sharp angle movement."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/squares",
+      "group": "jumps",
+      "label": "squares",
+      "description": "Frequent use of square patterns.",
+      "descriptions": {
+        "osu": "Frequent use of square patterns."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/stamina",
+      "group": "jumps",
+      "label": "stamina",
+      "description": "Tests a player's ability to aim spaced jumps over long periods of time.",
+      "descriptions": {
+        "osu": "Tests a player's ability to aim spaced jumps over long periods of time."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/stars",
+      "group": "jumps",
+      "label": "stars",
+      "description": "Frequent use of star/pentagon patterns.",
+      "descriptions": {
+        "osu": "Frequent use of star/pentagon patterns."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/triangles",
+      "group": "jumps",
+      "label": "triangles",
+      "description": "Frequent use of triangular patterns.",
+      "descriptions": {
+        "osu": "Frequent use of triangular patterns."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "jumps/wide",
+      "group": "jumps",
+      "label": "wide",
+      "description": "Patterns with heavy use of wide angle movement.",
+      "descriptions": {
+        "osu": "Patterns with heavy use of wide angle movement."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "meta/accelerating bpm",
+      "group": "meta",
+      "label": "accelerating bpm",
+      "description": "A song featuring progressively increasing tempo.",
+      "descriptions": {
+        "osu": "A song featuring progressively increasing tempo.",
+        "taiko": "A song featuring progressively increasing tempo.",
+        "catch": "A song featuring progressively increasing tempo.",
+        "mania": "A song featuring progressively increasing tempo."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/collab",
+      "group": "meta",
+      "label": "collab",
+      "description": "A map with two or more associated mappers.",
+      "descriptions": {
+        "osu": "A map with two or more associated mappers.",
+        "taiko": "A map with two or more associated mappers.",
+        "catch": "A map with two or more associated mappers.",
+        "mania": "A map with two or more associated mappers."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/mega collab",
+      "group": "meta",
+      "label": "mega collab",
+      "description": "A map with 8 or more associated mappers.",
+      "descriptions": {
+        "osu": "A map with 8 or more associated mappers.",
+        "taiko": "A map with 8 or more associated mappers.",
+        "catch": "A map with 8 or more associated mappers.",
+        "mania": "A map with 8 or more associated mappers."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/multi-song",
+      "group": "meta",
+      "label": "multi-song",
+      "description": "A map containing multiple songs.",
+      "descriptions": {
+        "osu": "A map containing multiple songs.",
+        "taiko": "A map containing multiple songs.",
+        "catch": "A map containing multiple songs.",
+        "mania": "A map containing multiple songs."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/swing",
+      "group": "meta",
+      "label": "swing",
+      "description": "A song with prominent use of swing rhythms.",
+      "descriptions": {
+        "osu": "A song with prominent use of swing rhythms.",
+        "taiko": "A song with prominent use of swing rhythms.",
+        "catch": "A song with prominent use of swing rhythms.",
+        "mania": "A song with prominent use of swing rhythms."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/time signatures",
+      "group": "meta",
+      "label": "time signatures",
+      "description": "A song featuring many changes in time signature or uses an uncommon time signature.",
+      "descriptions": {
+        "osu": "A song featuring many changes in time signature or uses an uncommon time signature.",
+        "taiko": "A song featuring many changes in time signature or uses an uncommon time signature.",
+        "catch": "A song featuring many changes in time signature or uses an uncommon time signature.",
+        "mania": "A song featuring many changes in time signature or uses an uncommon time signature."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "meta/variable timing",
+      "group": "meta",
+      "label": "variable timing",
+      "description": "Contains multiple timing points, usually required for songs not recorded to a metronome.",
+      "descriptions": {
+        "osu": "Contains multiple timing points, usually required for songs not recorded to a metronome.",
+        "taiko": "Contains multiple timing points, usually required for songs not recorded to a metronome.",
+        "catch": "Contains multiple timing points, usually required for songs not recorded to a metronome.",
+        "mania": "Contains multiple timing points, usually required for songs not recorded to a metronome."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "reading/overlaps",
+      "group": "reading",
+      "label": "overlaps",
+      "description": "Contains patterns where overlapped objects make determining note order and/or timing difficult.",
+      "descriptions": {
+        "osu": "Contains patterns where overlapped objects make determining note order and/or timing difficult."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "reading/perfect stacks",
+      "group": "reading",
+      "label": "perfect stacks",
+      "description": "Features perfectly overlapped stacked notes using low stack leniency.",
+      "descriptions": {
+        "osu": "Features perfectly overlapped stacked notes using low stack leniency."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "reading/visually dense",
+      "group": "reading",
+      "label": "visually dense",
+      "description": "Contains patterns where the amount of visible notes makes determining note order and/or timing difficult.",
+      "descriptions": {
+        "osu": "Contains patterns where the amount of visible notes makes determining note order and/or timing difficult."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "skillset/alt",
+      "group": "skillset",
+      "label": "alt",
+      "description": "Colloquial term for maps which use rhythms that encourage the player to alternate notes. Typically distinct from burst or stream maps.",
+      "descriptions": {
+        "osu": "Colloquial term for maps which use rhythms that encourage the player to alternate notes. Typically distinct from burst or stream maps."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "skillset/gimmick",
+      "group": "skillset",
+      "label": "gimmick",
+      "description": "Distinct or obscure gameplay elements that cannot be categorised with common skillsets.",
+      "descriptions": {
+        "osu": "Distinct or obscure gameplay elements that cannot be categorised with common skillsets.",
+        "taiko": "Distinct or obscure gameplay elements that cannot be categorised with common skillsets.",
+        "catch": "Distinct or obscure gameplay elements that cannot be categorised with common skillsets.",
+        "mania": "Distinct or obscure gameplay elements that cannot be categorised with common skillsets."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "skillset/jumps",
+      "group": "skillset",
+      "label": "jumps",
+      "description": "Focuses heavily on jumps, i.e. circles spaced far apart that require the player to move towards, slow down to hit, then speed up to move towards the next object.",
+      "descriptions": {
+        "osu": "Focuses heavily on jumps, i.e. circles spaced far apart that require the player to move towards, slow down to hit, then speed up to move towards the next object."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "skillset/precision",
+      "group": "skillset",
+      "label": "precision",
+      "description": "",
+      "descriptions": {
+        "osu": "Colloquial term for maps which require fine, precise movement to aim correctly. Typically refers to maps with circle sizes above and including 6.",
+        "catch": "Colloquial term for maps which require fine, precise movement to catch fruits. Typically refers to maps with circle sizes above and including 6."
+      },
+      "modes": [
+        "osu",
+        "catch"
+      ]
+    },
+    {
+      "name": "skillset/reading",
+      "group": "skillset",
+      "label": "reading",
+      "description": "Tests a player's reading skill, i.e. patterns that obfuscate note order and/or timing.",
+      "descriptions": {
+        "osu": "Tests a player's reading skill, i.e. patterns that obfuscate note order and/or timing.",
+        "taiko": "Tests a player's reading skill, i.e. patterns that obfuscate note order and/or timing.",
+        "catch": "Tests a player's reading skill, i.e. patterns that obfuscate note order and/or timing.",
+        "mania": "Tests a player's reading skill, i.e. patterns that obfuscate note order and/or timing."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "skillset/speedjack",
+      "group": "skillset",
+      "label": "speedjack",
+      "description": "Maps that feature shorter jack sequences, characterized by the faster timeframe between consecutive stacked notes.",
+      "descriptions": {
+        "mania": "Maps that feature shorter jack sequences, characterized by the faster timeframe between consecutive stacked notes."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "skillset/streams",
+      "group": "skillset",
+      "label": "streams",
+      "description": "Patterns requiring continuous note hits, typically more than 9 notes.",
+      "descriptions": {
+        "osu": "Patterns requiring continuous note hits, typically more than 9 notes.",
+        "taiko": "Patterns requiring continuous note hits, typically more than 9 notes.",
+        "catch": "Patterns requiring continuous note hits, typically more than 9 notes.",
+        "mania": "Patterns requiring continuous note hits, typically more than 9 notes."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "skillset/tech",
+      "group": "skillset",
+      "label": "tech",
+      "description": "",
+      "descriptions": {
+        "osu": "Tests uncommon skills.",
+        "taiko": "A map that frequently makes use of complex snaps.",
+        "catch": "A map with the focus on lots of 1/4 sliders, hypersliders and stacks.",
+        "mania": "A map that frequently makes use of complex snaps."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "skillset/wristjack",
+      "group": "skillset",
+      "label": "wristjack",
+      "description": "Fast and/or fairly dense chordjack maps, whose optimal playing technique involves the use of the player’s wrist movements.",
+      "descriptions": {
+        "mania": "Fast and/or fairly dense chordjack maps, whose optimal playing technique involves the use of the player’s wrist movements."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "sliders/complex slidershapes",
+      "group": "sliders",
+      "label": "complex slidershapes",
+      "description": "Uses a large variety of slider designs.",
+      "descriptions": {
+        "osu": "Uses a large variety of slider designs."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "sliders/complex sv",
+      "group": "sliders",
+      "label": "complex sv",
+      "description": "",
+      "descriptions": {
+        "osu": "Changes slider velocity by large amounts in order to test the player's reading and aim ability.",
+        "taiko": "Changes slider velocity by large amounts in order to test the player's reading ability.",
+        "mania": "Changes slider velocity by large amounts in order to test the player's reading ability."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "mania"
+      ]
+    },
+    {
+      "name": "sliders/high sv",
+      "group": "sliders",
+      "label": "high sv",
+      "description": "Features prominent high slider velocity usage as a key part of map design.",
+      "descriptions": {
+        "osu": "Features prominent high slider velocity usage as a key part of map design.",
+        "taiko": "Features prominent high slider velocity usage as a key part of map design.",
+        "catch": "Features prominent high slider velocity usage as a key part of map design.",
+        "mania": "Features prominent high slider velocity usage as a key part of map design."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "sliders/low sv",
+      "group": "sliders",
+      "label": "low sv",
+      "description": "Features prominent low slider velocity usage as a key part of map design.",
+      "descriptions": {
+        "osu": "Features prominent low slider velocity usage as a key part of map design.",
+        "taiko": "Features prominent low slider velocity usage as a key part of map design.",
+        "catch": "Features prominent low slider velocity usage as a key part of map design.",
+        "mania": "Features prominent low slider velocity usage as a key part of map design."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "streams/bursts",
+      "group": "streams",
+      "label": "bursts",
+      "description": "Patterns requiring consecutively tapping 5-9 note groups.",
+      "descriptions": {
+        "osu": "Patterns requiring consecutively tapping 5-9 note groups.",
+        "taiko": "Patterns requiring consecutively tapping 5-9 note groups.",
+        "catch": "Patterns requiring consecutively tapping 5-9 note groups.",
+        "mania": "Patterns requiring consecutively tapping 5-9 note groups."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "streams/cutstreams",
+      "group": "streams",
+      "label": "cutstreams",
+      "description": "Streams in which the spacing of certain notes is much larger than the rest of the stream.",
+      "descriptions": {
+        "osu": "Streams in which the spacing of certain notes is much larger than the rest of the stream."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "streams/doubles",
+      "group": "streams",
+      "label": "doubles",
+      "description": "Patterns requiring consecutively tapping 2 note groups.",
+      "descriptions": {
+        "osu": "Patterns requiring consecutively tapping 2 note groups.",
+        "taiko": "Patterns requiring consecutively tapping 2 note groups.",
+        "catch": "Patterns requiring consecutively tapping 2 note groups.",
+        "mania": "Patterns requiring consecutively tapping 2 note groups."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "streams/flow aim",
+      "group": "streams",
+      "label": "flow aim",
+      "description": "Patterns with fully continuous cursor movement, usually due to a combination of wide angles and little time between objects.",
+      "descriptions": {
+        "osu": "Patterns with fully continuous cursor movement, usually due to a combination of wide angles and little time between objects."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "streams/quads",
+      "group": "streams",
+      "label": "quads",
+      "description": "Patterns requiring consecutively tapping 4 note groups.",
+      "descriptions": {
+        "osu": "Patterns requiring consecutively tapping 4 note groups.",
+        "taiko": "Patterns requiring consecutively tapping 4 note groups.",
+        "catch": "Patterns requiring consecutively tapping 4 note groups.",
+        "mania": "Patterns requiring consecutively tapping 4 note groups."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "streams/spaced streams",
+      "group": "streams",
+      "label": "spaced streams",
+      "description": "Streams with large spacing, typically ones where the notes don't overlap.",
+      "descriptions": {
+        "osu": "Streams with large spacing, typically ones where the notes don't overlap."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "streams/speed",
+      "group": "streams",
+      "label": "speed",
+      "description": "A map that requires constant tapping at high BPMs.",
+      "descriptions": {
+        "osu": "A map that requires constant tapping at high BPMs.",
+        "taiko": "A map that requires constant tapping at high BPMs.",
+        "catch": "A map that requires constant tapping at high BPMs.",
+        "mania": "A map that requires constant tapping at high BPMs."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "streams/stamina",
+      "group": "streams",
+      "label": "stamina",
+      "description": "Tests a player's ability to tap dense rhythms over long periods of time.",
+      "descriptions": {
+        "osu": "Tests a player's ability to tap dense rhythms over long periods of time.",
+        "taiko": "Tests a player's ability to tap dense rhythms over long periods of time.",
+        "mania": "Tests a player's ability to tap dense rhythms over long periods of time."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "mania"
+      ]
+    },
+    {
+      "name": "style/avant-garde",
+      "group": "style",
+      "label": "avant-garde",
+      "description": "Employs boundary-pushing and experimental philosophies to map design, often foregoing gameplay and aesthetic conventions to extreme measures.",
+      "descriptions": {
+        "osu": "Employs boundary-pushing and experimental philosophies to map design, often foregoing gameplay and aesthetic conventions to extreme measures.",
+        "taiko": "Employs boundary-pushing and experimental philosophies to map design, often foregoing gameplay and aesthetic conventions to extreme measures.",
+        "catch": "Employs boundary-pushing and experimental philosophies to map design, often foregoing gameplay and aesthetic conventions to extreme measures.",
+        "mania": "Employs boundary-pushing and experimental philosophies to map design, often foregoing gameplay and aesthetic conventions to extreme measures."
+      },
+      "modes": [
+        "osu",
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "style/chordjack",
+      "group": "style",
+      "label": "chordjack",
+      "description": "Maps that feature evenly spaced chords, with several consecutive notes stacked on the same columns.",
+      "descriptions": {
+        "mania": "Maps that feature evenly spaced chords, with several consecutive notes stacked on the same columns."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/chordstream",
+      "group": "style",
+      "label": "chordstream",
+      "description": "Maps that make use of streams with a mix of differently-sized chords",
+      "descriptions": {
+        "mania": "Maps that make use of streams with a mix of differently-sized chords"
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/clean",
+      "group": "style",
+      "label": "clean",
+      "description": "Visually uncluttered and organised patterns, often involving few overlaps and equal visual spacing between objects.",
+      "descriptions": {
+        "osu": "Visually uncluttered and organised patterns, often involving few overlaps and equal visual spacing between objects."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/convert",
+      "group": "style",
+      "label": "convert",
+      "description": "",
+      "descriptions": {
+        "taiko": "A map that imitates the converted maps from osu!.",
+        "catch": "A map that imitates the converted maps from osu!, where the structure and distances are irregular."
+      },
+      "modes": [
+        "taiko",
+        "catch"
+      ]
+    },
+    {
+      "name": "style/distance snap",
+      "group": "style",
+      "label": "distance snap",
+      "description": "Uses osu's in-built distance snap feature for most/all of the map.",
+      "descriptions": {
+        "osu": "Uses osu's in-built distance snap feature for most/all of the map."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/double bpm",
+      "group": "style",
+      "label": "double bpm",
+      "description": "A map that plays at double the speed than what the BPM indicates.",
+      "descriptions": {
+        "taiko": "A map that plays at double the speed than what the BPM indicates."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "style/dump",
+      "group": "style",
+      "label": "dump",
+      "description": "Maps that use groups of objects focusing more on the extension and intensity of the sounds, in contrast with using individual notes to follow each's sound timing accurately.",
+      "descriptions": {
+        "mania": "Maps that use groups of objects focusing more on the extension and intensity of the sounds, in contrast with using individual notes to follow each's sound timing accurately."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/finisher-heavy",
+      "group": "style",
+      "label": "finisher-heavy",
+      "description": "Features finishers used in an unconventional manner or in large amounts.",
+      "descriptions": {
+        "taiko": "Features finishers used in an unconventional manner or in large amounts."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "style/freeform",
+      "group": "style",
+      "label": "freeform",
+      "description": "An unrestrained and loose approach towards visual structure.",
+      "descriptions": {
+        "osu": "An unrestrained and loose approach towards visual structure."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/generic hybrid",
+      "group": "style",
+      "label": "generic hybrid",
+      "description": "Maps that feature the combination of both straightforward rice and Long Notes patterning.",
+      "descriptions": {
+        "mania": "Maps that feature the combination of both straightforward rice and Long Notes patterning."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/geometric",
+      "group": "style",
+      "label": "geometric",
+      "description": "Incorporates geometric shapes within the map's visual design.",
+      "descriptions": {
+        "osu": "Incorporates geometric shapes within the map's visual design."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/grid snap",
+      "group": "style",
+      "label": "grid snap",
+      "description": "Objects are placed along a square grid, typically using osu!'s in-built grid snap feature.",
+      "descriptions": {
+        "osu": "Objects are placed along a square grid, typically using osu!'s in-built grid snap feature."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/handstream",
+      "group": "style",
+      "label": "handstream",
+      "description": "Stream with a mix of 3-note sized chords",
+      "descriptions": {
+        "mania": "Stream with a mix of 3-note sized chords"
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/hexgrid",
+      "group": "style",
+      "label": "hexgrid",
+      "description": "Objects are placed along a hexagonal grid.",
+      "descriptions": {
+        "osu": "Objects are placed along a hexagonal grid."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/jumpstream",
+      "group": "style",
+      "label": "jumpstream",
+      "description": "Stream with a mix of 2-note sized chords",
+      "descriptions": {
+        "mania": "Stream with a mix of 2-note sized chords"
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/LN coordination",
+      "group": "style",
+      "label": "LN coordination",
+      "description": "Maps which require holding multiple long notes simultaneously while hitting other patterns.",
+      "descriptions": {
+        "mania": "Maps which require holding multiple long notes simultaneously while hitting other patterns."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/LN density",
+      "group": "style",
+      "label": "LN density",
+      "description": "Maps that feature dense long note streams without breaks.",
+      "descriptions": {
+        "mania": "Maps that feature dense long note streams without breaks."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/LN mixed ",
+      "group": "style",
+      "label": "LN mixed",
+      "description": "Maps that make use of multiple long note patterning styles.",
+      "descriptions": {
+        "mania": "Maps that make use of multiple long note patterning styles."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/LN release",
+      "group": "style",
+      "label": "LN release",
+      "description": "Maps that make use of different long note holds ending.",
+      "descriptions": {
+        "mania": "Maps that make use of different long note holds ending."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/longjack",
+      "group": "style",
+      "label": "longjack",
+      "description": "Maps that feature long chains of consecutive notes on the same column.",
+      "descriptions": {
+        "mania": "Maps that feature long chains of consecutive notes on the same column."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/messy",
+      "group": "style",
+      "label": "messy",
+      "description": "Visually chaotic and intentionally disorganised patterns, often involving many overlaps and unequal visual spacing between objects.",
+      "descriptions": {
+        "osu": "Visually chaotic and intentionally disorganised patterns, often involving many overlaps and unequal visual spacing between objects."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/mixed rice",
+      "group": "style",
+      "label": "mixed rice",
+      "description": "Maps that make use of multiple rice patterning styles.",
+      "descriptions": {
+        "mania": "Maps that make use of multiple rice patterning styles."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/mono-heavy",
+      "group": "style",
+      "label": "mono-heavy",
+      "description": "Features monos used in large amounts.",
+      "descriptions": {
+        "taiko": "Features monos used in large amounts."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "style/N+1",
+      "group": "style",
+      "label": "N+1",
+      "description": "A specific type of playstyle where the leftmost column is mapped independently from the rest of the columns, which otherwise form a standard playstyle.",
+      "descriptions": {
+        "mania": "A specific type of playstyle where the leftmost column is mapped independently from the rest of the columns, which otherwise form a standard playstyle."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/o2jam",
+      "group": "style",
+      "label": "o2jam",
+      "description": "Map that mimics traditional mapping techniques usually found in O2jam charts.",
+      "descriptions": {
+        "mania": "Map that mimics traditional mapping techniques usually found in O2jam charts."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/quadstream",
+      "group": "style",
+      "label": "quadstream",
+      "description": "Stream with a mix of 4-note sized chords",
+      "descriptions": {
+        "mania": "Stream with a mix of 4-note sized chords"
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/symmetrical",
+      "group": "style",
+      "label": "symmetrical",
+      "description": "Employs symmetry within the map design, often mirroring elements along the horizontal centreline.",
+      "descriptions": {
+        "osu": "Employs symmetry within the map design, often mirroring elements along the horizontal centreline."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "style/taikosu",
+      "group": "style",
+      "label": "taikosu",
+      "description": "A map designed with both osu! and osu!taiko in mind.",
+      "descriptions": {
+        "taiko": "A map designed with both osu! and osu!taiko in mind."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "style/tiebreaker",
+      "group": "style",
+      "label": "tiebreaker",
+      "description": "Maps that contain most of the skill sets from different categories, and are usually longer than 5 minutes.",
+      "descriptions": {
+        "mania": "Maps that contain most of the skill sets from different categories, and are usually longer than 5 minutes."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "style/tnt",
+      "group": "style",
+      "label": "tnt",
+      "description": "A map that imitates the mapping style in Taiko No Tatsujin.",
+      "descriptions": {
+        "taiko": "A map that imitates the mapping style in Taiko No Tatsujin."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "style/vocal",
+      "group": "style",
+      "label": "vocal",
+      "description": "Patterning that focuses mainly on vocals.",
+      "descriptions": {
+        "taiko": "Patterning that focuses mainly on vocals."
+      },
+      "modes": [
+        "taiko"
+      ]
+    },
+    {
+      "name": "tech/aim control",
+      "group": "tech",
+      "label": "aim control",
+      "description": "Patterns with velocity or direction changes which strongly go against a player's natural movement pattern.",
+      "descriptions": {
+        "osu": "Patterns with velocity or direction changes which strongly go against a player's natural movement pattern."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "tech/antiflow",
+      "group": "tech",
+      "label": "antiflow",
+      "description": "A map focused on strong direction or velocity changes that go against a player's natural movement pattern.",
+      "descriptions": {
+        "catch": "A map focused on strong direction or velocity changes that go against a player's natural movement pattern."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "tech/complex snap",
+      "group": "tech",
+      "label": "complex snap",
+      "description": "Maps that feature prominent usage of mixed or unusual snap divisors.",
+      "descriptions": {
+        "taiko": "Maps that feature prominent usage of mixed or unusual snap divisors.",
+        "catch": "Maps that feature prominent usage of mixed or unusual snap divisors.",
+        "mania": "Maps that feature prominent usage of mixed or unusual snap divisors."
+      },
+      "modes": [
+        "taiko",
+        "catch",
+        "mania"
+      ]
+    },
+    {
+      "name": "tech/finger control",
+      "group": "tech",
+      "label": "finger control",
+      "description": "Uses complex applications of rhythms in order to test the player's tapping ability.",
+      "descriptions": {
+        "osu": "Uses complex applications of rhythms in order to test the player's tapping ability."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "tech/flow",
+      "group": "tech",
+      "label": "flow",
+      "description": "A map focused on natural and intuitive movement patterns.",
+      "descriptions": {
+        "catch": "A map focused on natural and intuitive movement patterns."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "tech/hyperwalks",
+      "group": "tech",
+      "label": "hyperwalks",
+      "description": "A map which makes use of hyperdashes that require the player to walk, as otherwise, you will overshoot them.",
+      "descriptions": {
+        "catch": "A map which makes use of hyperdashes that require the player to walk, as otherwise, you will overshoot them."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "tech/jump",
+      "group": "tech",
+      "label": "jump",
+      "description": "A map that focuses on 1/2 constant dashes or hyperdashes.",
+      "descriptions": {
+        "catch": "A map that focuses on 1/2 constant dashes or hyperdashes."
+      },
+      "modes": [
+        "catch"
+      ]
+    },
+    {
+      "name": "tech/slider tech",
+      "group": "tech",
+      "label": "slider tech",
+      "description": "Tests uncommon skills involving sliders, such as heavy use of kicksliders or aim on complex slidershapes.",
+      "descriptions": {
+        "osu": "Tests uncommon skills involving sliders, such as heavy use of kicksliders or aim on complex slidershapes."
+      },
+      "modes": [
+        "osu"
+      ]
+    },
+    {
+      "name": "tech/technical hybrid",
+      "group": "tech",
+      "label": "technical hybrid",
+      "description": "Maps that feature the combination of both technical rice and Long Notes patterning.",
+      "descriptions": {
+        "mania": "Maps that feature the combination of both technical rice and Long Notes patterning."
+      },
+      "modes": [
+        "mania"
+      ]
+    },
+    {
+      "name": "tech/wiggles",
+      "group": "tech",
+      "label": "wiggles",
+      "description": "A map with a focus on quick directional changes.",
+      "descriptions": {
+        "catch": "A map with a focus on quick directional changes."
+      },
+      "modes": [
+        "catch"
+      ]
+    }
+  ]
+}
