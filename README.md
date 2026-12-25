@@ -10,13 +10,13 @@ One OpenCode V2 plugin package provides:
 
 Example prompts:
 
-> build me a 7★ osu map of https://www.youtube.com/watch?v=WBC5M6T-7_4
+> build me a 7★ osu map of https://www.youtube.com/watch?v=dQw4w9WgXcQ
 
 > make a 6.2★ tech map with wide jumps and no streams from D:\Music\song.flac
 
 > make a 4K mania map at 5★ with chordjacks, 30% long notes, OD 8 and AR 9.5
 
-> remember that my default creator is Skoll and my default style is clean jumps with 1.5 guidance
+> remember that my default creator is foo and my default style is clean jumps with 1.5 guidance
 
 The result is a ready-to-import `.osz` with its real star rating calculated and reported. The plugin never writes into your osu! installation and never posts maps anywhere.
 
@@ -32,13 +32,7 @@ The result is a ready-to-import `.osz` with its real star rating calculated and 
 
 ## Installation
 
-### From npm (once published)
-
-```sh
-opencode plugin add opencode-mapperatorinator
-```
-
-### From a Git repository
+### From GitHub
 
 ```sh
 opencode plugin add github:TSkoll/yt-to-map
@@ -99,7 +93,7 @@ Example:
     "maxDurationMinutes": 20,
     "cookiesFile": "C:/Users/you/cookies.txt",
     "defaults": {
-      "creator": "Skoll",
+      "creator": "foo",
       "difficulty": 6.5,
       "year": 2020,
       "hitsounded": true,
@@ -177,14 +171,14 @@ Profiles are stored in `<dataDir>/preferences.json` and can be managed conversat
   "activeProfile": "default",
   "profiles": {
     "default": {
-      "creator": "Skoll",
+      "creator": "foo",
       "difficulty": 7.0,
       "cfgScale": 1.5,
       "descriptors": ["style/clean", "skillset/jumps"],
       "negativeDescriptors": ["skillset/streams"]
     },
     "mania": {
-      "creator": "Skoll",
+      "creator": "foo",
       "mode": "mania",
       "keycount": 4,
       "difficulty": 5.0,
@@ -198,7 +192,7 @@ Profiles are stored in `<dataDir>/preferences.json` and can be managed conversat
 Ask OpenCode things like:
 
 - “Show my Mapperatorinator defaults.”
-- “Set my default creator to Skoll, default difficulty 7★, and default style clean jumps.”
+- “Set my default creator to foo, default difficulty 7★, and default style clean jumps.”
 - “Create a mania profile: 4K, 5★, 30% long notes, chordjack.”
 - “Use my mania profile for this map.” / “Make mania my active profile.”
 - “Forget my default year.” / “Delete my mania profile.” / “Reset my default profile.”
