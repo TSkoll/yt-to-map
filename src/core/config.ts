@@ -1,10 +1,19 @@
 import path from "node:path";
 import { DEFAULT_LIMITS } from "../constants";
-import type { PluginConfig } from "../types";
+import type { GpuBackendPreference, PluginConfig } from "../types";
 import { defaultDataDir, expandHome, findExecutable, findFfmpegPair, resolveFrom } from "../util/paths";
+import { isGpuBackendPreference } from "./backend";
 import { validateDefaults } from "./validation";
 
-const KNOWN_OPTIONS = new Set(["dataDir", "cookiesFile", "ffmpegPath", "ffprobePath", "maxDurationMinutes", "defaults"]);
+const KNOWN_OPTIONS = new Set([
+  "dataDir",
+  "cookiesFile",
+  "ffmpegPath",
+  "ffprobePath",
+  "gpuBackend",
+  "maxDurationMinutes",
+  "defaults",
+]);
 
 function optionalString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -72,6 +81,15 @@ export function loadPluginConfig(rawOptions: Record<string, unknown> | undefined
     ffprobePath = pair.ffprobe;
   }
 
+  let gpuBackend: GpuBackendPreference = "auto";
+  if (options.gpuBackend !== undefined) {
+    if (isGpuBackendPreference(options.gpuBackend)) {
+      gpuBackend = options.gpuBackend;
+    } else {
+      optionIssues.push('Plugin option gpuBackend must be one of "auto", "cuda", "rocm" or "cpu"; using auto.');
+    }
+  }
+
   let maxDurationMinutes = DEFAULT_LIMITS.maxDurationMinutes;
   if (options.maxDurationMinutes !== undefined) {
     const value = options.maxDurationMinutes;
@@ -95,6 +113,7 @@ export function loadPluginConfig(rawOptions: Record<string, unknown> | undefined
     cookiesFile,
     ffmpegPath,
     ffprobePath,
+    gpuBackend,
     maxDurationMinutes,
     installDefaults,
     installDefaultsErrors,
@@ -108,6 +127,7 @@ export function describeConfigPaths(config: PluginConfig) {
     cookiesFile: config.cookiesFile,
     ffmpegPath: config.ffmpegPath,
     ffprobePath: config.ffprobePath,
+    gpuBackend: config.gpuBackend,
   };
 }
 

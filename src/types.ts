@@ -1,3 +1,7 @@
+import type { GpuBackendPreference } from "./core/backend";
+
+export type { GpuBackend, GpuBackendPreference } from "./core/backend";
+
 export type Mode = "osu" | "taiko" | "catch" | "mania";
 
 export const MODES: readonly Mode[] = ["osu", "taiko", "catch", "mania"];
@@ -192,6 +196,7 @@ export interface PluginConfig {
   cookiesFile?: string;
   ffmpegPath?: string;
   ffprobePath?: string;
+  gpuBackend?: GpuBackendPreference;
   maxDurationMinutes: number;
   installDefaults: DefaultSettings;
   installDefaultsErrors: string[];
