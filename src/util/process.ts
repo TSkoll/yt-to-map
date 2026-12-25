@@ -108,6 +108,8 @@ export function runCommand(options: RunOptions): Promise<RunResult> {
   if (options.logFile) {
     ensureDir(path.dirname(options.logFile));
     logStream = createWriteStream(options.logFile, { flags: "a", encoding: "utf8" });
+    // Logging is best-effort and must never crash the host process via an unhandled stream error.
+    logStream.on("error", () => undefined);
     logStream.write(`\n[${new Date().toISOString()}] $ ${quoteForDisplay(options.command)} ${options.args
       .map(quoteForDisplay)
       .join(" ")}\n`);
@@ -218,12 +220,8 @@ export function runCommand(options: RunOptions): Promise<RunResult> {
       }
       stdoutTail = stripAnsi(stdoutAll).slice(-maxCaptureBytes);
       stderrTail = stripAnsi(stderrAll).slice(-maxCaptureBytes);
-      if (logStream) {
-        logStream.write(`[${new Date().toISOString()}] process exited with code ${code ?? "null"}${cancelled ? " (cancelled)" : ""}${timedOut ? " (timed out)" : ""}\n`);
-        logStream.end();
-      }
       const combinedTail = `${stderrTail}\n${stdoutTail}`.trim().slice(-maxCaptureBytes);
-      resolve({
+      const result: RunResult = {
         code: code ?? null,
         stdout: stdoutTail,
         stderr: stderrTail,
@@ -232,7 +230,19 @@ export function runCommand(options: RunOptions): Promise<RunResult> {
         timedOut,
         durationMs: Date.now() - started,
         spawnError,
-      });
+      };
+      const finish = () => resolve(result);
+      if (logStream) {
+        // Resolve only after the log has been flushed to disk. Callers (and tests) often read the
+        // log immediately after awaiting this promise; resolving earlier races on fast systems.
+        logStream.once("error", finish);
+        logStream.end(
+          `[${new Date().toISOString()}] process exited with code ${code ?? "null"}${cancelled ? " (cancelled)" : ""}${timedOut ? " (timed out)" : ""}\n`,
+          finish,
+        );
+      } else {
+        finish();
+      }
     });
   });
 }
