@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "mapperatorinator": {
     "repo": "OliBomby/Mapperatorinator",
     "commit": "da400e6aa72328a3180d8c638f104b6a86088e2a",
@@ -8,8 +8,8 @@
     "modelVersion": "Mapperatorinator V32"
   },
   "python": {
-    "mapperatorinator": "3.10",
-    "ytdlp": "3.12"
+    "mapperatorinator": "3.13",
+    "ytdlp": "3.13"
   },
   "torch": {
     "version": "2.10.0",

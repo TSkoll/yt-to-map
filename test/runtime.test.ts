@@ -39,7 +39,7 @@ function createFakeRuntime(layout: RuntimeLayout, stateOverride: Partial<Runtime
     updatedAt: new Date().toISOString(),
     uvVersion: "uv test",
     denoVersion: "deno test",
-    pythonVersion: "3.10.0",
+    pythonVersion: "3.13.0",
     torch: "2.10.0+cu130",
     torchCudaBuild: "13.0",
     cudaDevice: "Fake GPU",
@@ -49,6 +49,13 @@ function createFakeRuntime(layout: RuntimeLayout, stateOverride: Partial<Runtime
   writeJsonAtomic(layout.statePath, state);
   return state;
 }
+
+test("runtime manifest pins Python 3.13 and the current runtime schema", () => {
+  const manifest = loadManifest();
+  assert.equal(manifest.python.mapperatorinator, "3.13");
+  assert.equal(manifest.python.ytdlp, "3.13");
+  assert.equal(manifest.schemaVersion, 2);
+});
 
 test("runtime readiness checks state, commit and required files", () => {
   const dir = tempDir();

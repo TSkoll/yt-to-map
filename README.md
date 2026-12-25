@@ -6,7 +6,7 @@ One OpenCode V2 plugin package provides:
 
 - a **skill** that knows how to turn requests into generation controls;
 - **tools** for runtime setup, style translation, generation, and personal defaults;
-- a **private, managed [Mapperatorinator](https://github.com/OliBomby/Mapperatorinator) V32 runtime** (managed Python 3.10, PyTorch CUDA, pinned upstream source, yt-dlp and Deno). Your system Python is never touched.
+- a **private, managed [Mapperatorinator](https://github.com/OliBomby/Mapperatorinator) V32 runtime** (managed Python 3.13, PyTorch CUDA, pinned upstream source, yt-dlp and Deno). Your system Python is never touched.
 
 Example prompts:
 
@@ -30,7 +30,7 @@ The result is a ready-to-import `.osz` with its real star rating calculated and 
 - **ffmpeg and ffprobe** on `PATH` (or configured with `ffmpegPath` / `ffprobePath`).
 - **git** (used by `uv` to install Mapperatorinator's `slider` dependency) and **tar**.
 - **Roughly 8+ GB of free disk space** under the data directory, plus ~1.7 GB for model weights on the first generation. Setup downloads several GB (PyTorch, dependencies, Deno, tools).
-- Python is **not** required on the system.
+- **Python is not required on the system.** The plugin installs its own private Python 3.13 runtime for Mapperatorinator and yt-dlp.
 
 ## Installation
 

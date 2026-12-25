@@ -823,15 +823,22 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
 
     await ensureMapperatorinatorSource(ctx, Boolean(options.repair));
 
-    await runSetupStep(ctx, "Installing managed Python 3.10 and 3.12", uv, ["python", "install", manifest.python.mapperatorinator, manifest.python.ytdlp], {
-      env: uvEnv(layout),
-      timeoutMs: 15 * 60 * 1000,
-    });
+    const pythonVersions = [...new Set([manifest.python.mapperatorinator, manifest.python.ytdlp])];
+    await runSetupStep(
+      ctx,
+      `Installing managed Python ${pythonVersions.join(" and ")}`,
+      uv,
+      ["python", "install", ...pythonVersions],
+      {
+        env: uvEnv(layout),
+        timeoutMs: 15 * 60 * 1000,
+      },
+    );
 
     // Recreate both environments for a deterministic install.
     await runSetupStep(
       ctx,
-      "Creating the Mapperatorinator Python 3.10 environment",
+      `Creating the Mapperatorinator Python ${manifest.python.mapperatorinator} environment`,
       uv,
       ["venv", "--python", manifest.python.mapperatorinator, "--clear", layout.venvDir],
       { env: uvEnv(layout), timeoutMs: 5 * 60 * 1000 },
@@ -841,7 +848,7 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
 
     await runSetupStep(
       ctx,
-      "Creating the yt-dlp Python 3.12 environment",
+      `Creating the yt-dlp Python ${manifest.python.ytdlp} environment`,
       uv,
       ["venv", "--python", manifest.python.ytdlp, "--clear", layout.ytdlpVenvDir],
       { env: uvEnv(layout), timeoutMs: 5 * 60 * 1000 },
@@ -946,7 +953,7 @@ export function getRuntimeStatus(config: PluginConfig): RuntimeStatus {
       runtimeInstall: !readiness.ready,
       runtimeInstallNote: readiness.ready
         ? "Runtime installed. First generation downloads ~1.7 GB of model weights if they are not cached."
-        : "Runtime is not installed. Call osu_setup to install Python 3.10, PyTorch CUDA, Mapperatorinator, yt-dlp and Deno.",
+        : `Runtime is not installed. Call osu_setup to install Python ${manifest.python.mapperatorinator}, PyTorch CUDA, Mapperatorinator, yt-dlp and Deno.`,
     },
   };
 }

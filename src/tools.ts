@@ -250,7 +250,7 @@ export async function registerTools(ctx: Context): Promise<void> {
     editor.add({
       name: "osu_setup",
       description:
-        "Install or repair the plugin's private Mapperatorinator runtime under its data directory (managed uv, Python 3.10 + PyTorch 2.10 CUDA 13, pinned Mapperatorinator V32, yt-dlp with Deno/JS support). First install downloads several GB and takes minutes; it never modifies system Python. Also use updateYtDlp=true to refresh yt-dlp when YouTube downloads fail. Requires an NVIDIA GPU, ffmpeg/ffprobe, git, tar and roughly 8+ GB free disk.",
+        "Install or repair the plugin's private Mapperatorinator runtime under its data directory (managed uv, Python 3.13 + PyTorch 2.10 CUDA 13, pinned Mapperatorinator V32, yt-dlp with Deno/JS support). First install downloads several GB and takes minutes; it never modifies system Python. Also use updateYtDlp=true to refresh yt-dlp when YouTube downloads fail. Requires an NVIDIA GPU, ffmpeg/ffprobe, git, tar and roughly 8+ GB free disk.",
       input: {
         type: "object",
         properties: {
