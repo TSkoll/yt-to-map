@@ -20,6 +20,8 @@ Example prompts:
 
 The result is a ready-to-import `.osz` with its real star rating calculated and reported. The plugin never writes into your osu! installation and never posts maps anywhere.
 
+> **Disclaimer:** This project is intended for **local, personal use only**. It is not designed or intended to be hosted as a public or multi-user service. You are responsible for having the rights to any audio you map, complying with YouTube's terms and applicable law, and disclosing AI assistance when sharing beatmaps.
+
 ## Requirements
 
 - **OpenCode V2** (tested with 2.6.7 / `@opencode/plugin` 2.6.7).
