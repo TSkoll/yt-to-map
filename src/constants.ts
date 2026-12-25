@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import type { Mode } from "./types";
+import type { GpuBackend, Mode } from "./types";
 
 export const PLUGIN_ID = "opencode.mapperatorinator";
 export const PACKAGE_NAME = "opencode-mapperatorinator";
@@ -9,6 +9,12 @@ export const SKILL_ID = "osu-map-generator";
 export const PLUGIN_VERSION = "0.1.0";
 
 export const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export interface TorchBackendManifest {
+  indexUrl: string;
+  /** Local version suffix of the PyTorch wheels, e.g. cu130, rocm7.0 or cpu. */
+  localVersion: string;
+}
 
 export interface RuntimeManifest {
   schemaVersion: number;
@@ -20,7 +26,11 @@ export interface RuntimeManifest {
     modelVersion: string;
   };
   python: { mapperatorinator: string; ytdlp: string };
-  torch: { version: string; torchaudioVersion: string; indexUrl: string };
+  torch: {
+    version: string;
+    torchaudioVersion: string;
+    backends: Record<GpuBackend, TorchBackendManifest>;
+  };
   uv: { version: string; assets: Record<string, { url: string; sha256: string; archive: string }> };
   deno: { version: string; assets: Record<string, { url: string; sha256: string }> };
   ytdlp: { spec: string };
@@ -39,6 +49,7 @@ export const DEFAULT_LIMITS = {
   maxDurationMinutes: 15,
   maxDownloadBytes: 12 * 1024 * 1024,
   minFreeDiskGb: 8,
+  minFreeDiskGbRocm: 16,
   generationProgressThrottleMs: 1200,
   starRatingMismatchWarning: 0.5,
 };

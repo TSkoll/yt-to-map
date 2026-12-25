@@ -6,7 +6,7 @@ One OpenCode V2 plugin package provides:
 
 - a **skill** that knows how to turn requests into generation controls;
 - **tools** for runtime setup, style translation, generation, and personal defaults;
-- a **private, managed [Mapperatorinator](https://github.com/OliBomby/Mapperatorinator) V32 runtime** (managed Python 3.13, PyTorch CUDA, pinned upstream source, yt-dlp and Deno). Your system Python is never touched.
+- a **private, managed [Mapperatorinator](https://github.com/OliBomby/Mapperatorinator) V32 runtime** (managed Python 3.13, PyTorch for NVIDIA CUDA, AMD ROCm or CPU, pinned upstream source, yt-dlp and Deno). Your system Python is never touched.
 
 Example prompts:
 
@@ -26,10 +26,12 @@ The result is a ready-to-import `.osz` with its real star rating calculated and 
 
 - **OpenCode V2** (tested with 2.6.7 / `@opencode/plugin` 2.6.7).
 - **Windows 10/11 x64 or Linux x64.** macOS is not supported in this version.
-- **NVIDIA GPU with a working CUDA driver.** PyTorch 2.10.0 + CUDA 13.0 wheels are installed; older drivers may need an update. CPU-only and AMD ROCm setups are not supported.
+- **A supported GPU (recommended):** an **NVIDIA GPU with a working CUDA driver** (PyTorch 2.10.0 + CUDA 13.0 wheels; older drivers may need an update), or on **Linux x64** an **AMD GPU supported by ROCm** with the `amdgpu` kernel driver and an accessible `/dev/kfd` (PyTorch 2.10.0 + ROCm 7.0 wheels, including the bundled ROCm userspace libraries; no system ROCm installation is required). An iGPU + discrete AMD GPU setup is supported: the discrete GPU with the most dedicated VRAM is selected automatically, and `HIP_VISIBLE_DEVICES` from the environment is respected. GPU backend detection can be overridden with plugin option `gpuBackend`.
+  - **CPU-only** works when plugin option `gpuBackend` is set to `"cpu"` (PyTorch 2.10.0 CPU wheels), but map generation is **dramatically slower** and is only intended as a fallback. Auto-detection does not select CPU silently.
+- **GPU memory:** ~8 GB VRAM is the practical minimum (the model peaked around 6 GB of process VRAM in testing). On 8 GB cards close other GPU-heavy applications; 12 GB+ gives comfortable headroom.
 - **ffmpeg and ffprobe** on `PATH` (or configured with `ffmpegPath` / `ffprobePath`).
 - **git** (used by `uv` to install Mapperatorinator's `slider` dependency) and **tar**.
-- **Roughly 8+ GB of free disk space** under the data directory, plus ~1.7 GB for model weights on the first generation. Setup downloads several GB (PyTorch, dependencies, Deno, tools).
+- **Free disk space** under the data directory: roughly 8+ GB for CUDA setups and ~15+ GB for ROCm setups (the PyTorch ROCm wheel bundles the ROCm libraries), plus ~1.7 GB for model weights on the first generation. Setup downloads several GB (PyTorch, dependencies, Deno, tools).
 - **Python is not required on the system.** The plugin installs its own private Python 3.13 runtime for Mapperatorinator and yt-dlp.
 
 ## Installation
@@ -82,6 +84,7 @@ Options go in the object-form plugin entry under `options`:
 | `cookiesFile` | string | — | Netscape-format `cookies.txt` passed to yt-dlp with `--cookies` for videos that require a signed-in session. |
 | `ffmpegPath` | string | auto-detected on `PATH` | Explicit ffmpeg executable. |
 | `ffprobePath` | string | auto-detected on `PATH` | Explicit ffprobe executable. |
+| `gpuBackend` | `"auto"` \| `"cuda"` \| `"rocm"` \| `"cpu"` | `"auto"` | Selects the PyTorch wheel backend. `auto` prefers a working NVIDIA CUDA driver, then AMD ROCm on Linux (KFD + `amdgpu`); it never silently selects CPU. Use `"cuda"`/`"rocm"` to force a backend on mixed-GPU machines or `"cpu"` as a very slow fallback. |
 | `maxDurationMinutes` | number (1–120) | `15` | Reject videos/audio longer than this. |
 | `defaults` | object | `{}` | Install-time generation defaults; same fields as a saved profile (see below). |
 
@@ -260,11 +263,13 @@ Plugin tools called through Code Mode check custom OpenCode permission actions:
 
 ## Troubleshooting
 
-- **Setup fails on prerequisites:** run `osu_status`; install missing ffmpeg/ffprobe, git or tar, update the NVIDIA driver, or free disk space. `osu_setup` returns the setup log path.
-- **CUDA unavailable after install:** `osu_setup` with `{ repair: true }` reinstalls the managed environments and re-runs the CUDA probe.
+- **Setup fails on prerequisites:** run `osu_status`; install missing ffmpeg/ffprobe, git or tar, update the GPU driver, make `/dev/kfd` accessible, or free disk space. `osu_setup` returns the setup log path.
+- **CUDA unavailable after install:** `osu_setup` with `{ repair: true }` reinstalls the managed environments and re-runs the backend probe.
+- **ROCm unavailable / permission denied:** on Linux ensure `amdgpu` is loaded, `/dev/kfd` and the matching `/dev/dri/renderD*` node exist, and your user can access them (usually membership in the `render` and `video` groups). The plugin bundles the ROCm userspace libraries, so a system ROCm install is not needed. `osu_status` reports the detected AMD GPU(s) and architecture. If multiple AMD GPUs are present, the plugin automatically pins the discrete GPU with the most dedicated VRAM; set `HIP_VISIBLE_DEVICES` in the environment before launching OpenCode to choose a specific device instead.
+- **Switching GPU vendors / backend:** the runtime installs the PyTorch wheel for the selected backend. If you change GPUs or `gpuBackend`, `osu_status` reports the mismatch; run `osu_setup` with `{ repair: true }` to reinstall the Python environment.
 - **YouTube asks for sign-in / “not a bot”:** call `osu_setup` with `{ updateYtDlp: true }` once and retry. If it persists, export a Netscape-format `cookies.txt` from a signed-in browser, set plugin option `cookiesFile`, and retry. Cookies are passed only to yt-dlp. Playlists, channels, live/upcoming streams and videos over `maxDurationMinutes` are rejected.
 - **YouTube metadata mismatch:** title/artist are derived from YouTube Music fields or `Artist - Title` stripping common decoration; title-only videos fall back to the cleaned channel name. Override with `title` / `artist` in the request.
-- **Generation fails with CUDA out of memory:** close other GPU applications and retry; `osu_generate_map` reports the log path and job folder.
+- **Generation fails with CUDA/ROCm out of memory:** close other GPU applications and retry; `osu_generate_map` reports the log path and job folder.
 - **“Another Mapperatorinator operation is already running”:** only one setup/generation runs at a time. Wait or cancel the running tool call. Locks left by dead processes are reclaimed automatically; otherwise remove `<dataDir>/operation.lock`.
 - **Duplicate/stale lock after a crash:** verify no Mapperatorinator process is running, then delete `<dataDir>/operation.lock`.
 - **Invalid preferences:** run `osu_preferences show`; fix `<dataDir>/preferences.json` or remove the file. Mutating tools refuse to overwrite an invalid hand-edited file.
@@ -275,7 +280,7 @@ Plugin tools called through Code Mode check custom OpenCode permission actions:
 
 - Export-only: always produces `.osz` + `.osu`; no direct import into osu! stable/lazer.
 - Single new map per call. Remixing existing beatmaps (`add_to_beatmap`), in-context reference maps, LoRA paths and MaiMod review are not exposed.
-- macOS, CPU-only, AMD ROCm, and non-x64 platforms are unsupported.
+- macOS and non-x64 platforms are unsupported. AMD ROCm is Linux-only. CPU-only generation is available via `gpuBackend: "cpu"` but is not practical for normal use.
 - No playlists/batch jobs, YouTube clip extraction, or custom hitsound packs.
 - Some valid conditioning tags (storyboards, custom skins, video, colourhax, keysounds, collabs, multi-song) cannot make the generator create those assets. Explicitly passing them is allowed with a warning; natural-language requests for them are reported as unsupported.
 

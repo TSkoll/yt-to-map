@@ -19,7 +19,8 @@ import {
   platformKey,
   type RuntimeManifest,
 } from "../constants";
-import type { PluginConfig } from "../types";
+import type { GpuBackend, PluginConfig } from "../types";
+import { detectAmdGpus, type AmdGpuInfo } from "./backend";
 import { ensureDir, readJsonFile, removeIfExists, timestampId, writeJsonAtomic, writeTextFile } from "../util/fs";
 import { acquireLock, LockBusyError } from "../util/lock";
 import {
@@ -43,7 +44,11 @@ export interface RuntimeState {
   denoVersion: string;
   pythonVersion: string;
   torch: string;
+  /** Selected GPU backend. Absent in state files written by older plugin versions. */
+  gpuBackend?: GpuBackend;
   torchCudaBuild: string | null;
+  torchHipVersion?: string | null;
+  torchRocmVersion?: string | null;
   cudaDevice: string | null;
   cudaCapability?: string;
   bf16Supported?: boolean;
@@ -55,10 +60,15 @@ export interface EnvironmentCheck {
   platformKey?: string;
   ffmpeg?: string;
   ffprobe?: string;
+  gpuBackend?: GpuBackend;
   nvidiaSmi?: string;
   gpuName?: string;
   gpuDriver?: string;
   gpuMemoryMiB?: number;
+  gpuArch?: string;
+  amdGpus?: AmdGpuInfo[];
+  selectedAmdGpuIndex?: number;
+  amdGpuCount?: number;
   git?: string;
   tar?: string;
   freeDiskGb?: number;
@@ -66,6 +76,16 @@ export interface EnvironmentCheck {
   issues: string[];
   gpuOutput?: string;
   gpuError?: string;
+}
+
+const BACKEND_LABELS: Record<GpuBackend, string> = {
+  cuda: "CUDA",
+  rocm: "ROCm",
+  cpu: "CPU",
+};
+
+export function backendLabel(backend: GpuBackend | undefined): string {
+  return backend ? BACKEND_LABELS[backend] : "unknown";
 }
 
 export class RuntimeSetupError extends Error {
@@ -98,7 +118,20 @@ export interface RuntimeReadiness {
   reason?: string;
 }
 
-export function checkRuntimeReady(layout: RuntimeLayout, manifest = loadManifest()): RuntimeReadiness {
+/** Resolve the backend of an installed runtime, including state files written before gpuBackend existed. */
+export function inferRuntimeBackend(state: RuntimeState): GpuBackend | undefined {
+  if (state.gpuBackend) return state.gpuBackend;
+  if (state.torchHipVersion || state.torchRocmVersion || /rocm/i.test(state.torch)) return "rocm";
+  if (state.torchCudaBuild || /\+cu\d+/.test(state.torch)) return "cuda";
+  if (/\+cpu/.test(state.torch)) return "cpu";
+  return undefined;
+}
+
+export function checkRuntimeReady(
+  layout: RuntimeLayout,
+  manifest = loadManifest(),
+  expectedBackend?: GpuBackend,
+): RuntimeReadiness {
   const state = readStateSafe(layout.statePath);
   if (!state) return { ready: false, reason: "Runtime is not installed yet. Run osu_setup." };
   if (state.schemaVersion !== 1 || state.manifestSchemaVersion !== manifest.schemaVersion) {
@@ -106,6 +139,14 @@ export function checkRuntimeReady(layout: RuntimeLayout, manifest = loadManifest
   }
   if (state.commit !== manifest.mapperatorinator.commit) {
     return { ready: false, state, reason: "Runtime uses a different Mapperatorinator commit. Run osu_setup to update." };
+  }
+  const installedBackend = inferRuntimeBackend(state);
+  if (expectedBackend && installedBackend && installedBackend !== expectedBackend) {
+    return {
+      ready: false,
+      state,
+      reason: `Runtime is installed for ${installedBackend} but the selected backend is ${expectedBackend}. Run osu_setup with repair enabled to reinstall.`,
+    };
   }
   const required: Array<[string, string]> = [
     ["Python environment", layout.pythonPath],
@@ -153,7 +194,9 @@ function parseNvidiaSmi(output: string): { name?: string; driver?: string; memor
   };
 }
 
-export function checkEnvironment(layout: RuntimeLayout, config: Pick<PluginConfig, "ffmpegPath" | "ffprobePath" | "cookiesFile">): EnvironmentCheck {
+type GpuDetectionConfig = Pick<PluginConfig, "ffmpegPath" | "ffprobePath" | "cookiesFile" | "gpuBackend">;
+
+export function checkEnvironment(layout: RuntimeLayout, config: GpuDetectionConfig): EnvironmentCheck {
   const issues: string[] = [];
   const check: EnvironmentCheck = { issues };
 
@@ -173,20 +216,72 @@ export function checkEnvironment(layout: RuntimeLayout, config: Pick<PluginConfi
   if (!check.ffmpeg) issues.push("ffmpeg was not found. Install ffmpeg and make sure it is on PATH (or set plugin option ffmpegPath).");
   if (!check.ffprobe) issues.push("ffprobe was not found. It normally ships with ffmpeg; make sure it is on PATH (or set ffprobePath).");
 
-  check.nvidiaSmi = findNvidiaSmi();
-  if (!check.nvidiaSmi) {
-    issues.push("nvidia-smi was not found. This plugin requires an NVIDIA GPU with a working CUDA driver.");
-  } else {
-    const gpu = runCommandSync(check.nvidiaSmi, ["--query-gpu=name,driver_version,memory.total", "--format=csv,noheader,nounits"], 8000);
-    if (!gpu.ok) {
-      check.gpuError = gpu.error || gpu.stderr || `nvidia-smi exited with status ${gpu.status}`;
-      issues.push(`nvidia-smi failed: ${check.gpuError}`);
+  const preference = config.gpuBackend ?? "auto";
+  let cudaError: string | undefined;
+  let rocmError: string | undefined;
+
+  if (preference === "cuda" || preference === "auto") {
+    check.nvidiaSmi = findNvidiaSmi();
+    if (!check.nvidiaSmi) {
+      cudaError = "nvidia-smi was not found";
+      check.gpuError = cudaError;
     } else {
-      check.gpuOutput = gpu.stdout;
-      const parsed = parseNvidiaSmi(gpu.stdout);
-      check.gpuName = parsed.name;
-      check.gpuDriver = parsed.driver;
-      check.gpuMemoryMiB = parsed.memoryMiB;
+      const gpu = runCommandSync(
+        check.nvidiaSmi,
+        ["--query-gpu=name,driver_version,memory.total", "--format=csv,noheader,nounits"],
+        8000,
+      );
+      if (!gpu.ok) {
+        cudaError = `nvidia-smi failed: ${gpu.error || gpu.stderr || `exited with status ${gpu.status}`}`;
+        check.gpuError = cudaError;
+      } else {
+        check.gpuOutput = gpu.stdout;
+        const parsed = parseNvidiaSmi(gpu.stdout);
+        check.gpuBackend = "cuda";
+        check.gpuName = parsed.name;
+        check.gpuDriver = parsed.driver;
+        check.gpuMemoryMiB = parsed.memoryMiB;
+      }
+    }
+  }
+
+  if (!check.gpuBackend && (preference === "rocm" || preference === "auto")) {
+    if (process.platform !== "linux") {
+      rocmError = "AMD ROCm is only supported on Linux";
+    } else {
+      const amd = detectAmdGpus();
+      check.amdGpus = amd.gpus;
+      if (amd.available && amd.selection) {
+        const selected = amd.selection.gpu;
+        check.gpuBackend = "rocm";
+        check.gpuName = `AMD GPU (${selected.arch})`;
+        check.gpuArch = selected.arch;
+        check.selectedAmdGpuIndex = amd.selection.index;
+        check.amdGpuCount = amd.selection.count;
+        const memoryBytes = selected.vramBytes ?? selected.memBankBytes;
+        if (memoryBytes !== undefined) check.gpuMemoryMiB = Math.round(memoryBytes / (1024 * 1024));
+      } else {
+        rocmError = amd.reason ?? "no usable AMD GPU was found";
+      }
+    }
+  }
+
+  if (!check.gpuBackend && preference === "cpu") {
+    check.gpuBackend = "cpu";
+  }
+
+  if (!check.gpuBackend) {
+    if (preference === "auto") {
+      const details = [cudaError ? `CUDA: ${cudaError}.` : "", rocmError ? `ROCm: ${rocmError}.` : ""]
+        .filter(Boolean)
+        .join(" ");
+      issues.push(
+        `No supported GPU backend was detected.${details ? ` ${details}` : ""} Install an NVIDIA GPU driver or use a Linux AMD GPU with KFD, or set plugin option gpuBackend to "cpu" (very slow).`,
+      );
+    } else if (preference === "cuda") {
+      issues.push(`CUDA backend requested but unavailable: ${cudaError ?? "unknown error"}.`);
+    } else if (preference === "rocm") {
+      issues.push(`ROCm backend requested but unavailable: ${rocmError ?? "unknown error"}.`);
     }
   }
 
@@ -199,9 +294,13 @@ export function checkEnvironment(layout: RuntimeLayout, config: Pick<PluginConfi
   else issues.push("tar was not found. It is required to unpack the Mapperatorinator source archive.");
 
   check.freeDiskGb = freeDiskGb(layout.dataDir);
-  if (check.freeDiskGb !== undefined && check.freeDiskGb < DEFAULT_LIMITS.minFreeDiskGb) {
+  const minFreeDiskGb =
+    check.gpuBackend === "rocm" ? DEFAULT_LIMITS.minFreeDiskGbRocm : DEFAULT_LIMITS.minFreeDiskGb;
+  if (check.freeDiskGb !== undefined && check.freeDiskGb < minFreeDiskGb) {
     issues.push(
-      `Only ${check.freeDiskGb.toFixed(1)} GiB free on the data directory volume; at least ~${DEFAULT_LIMITS.minFreeDiskGb} GiB is recommended for PyTorch, the runtime and model weights.`,
+      `Only ${check.freeDiskGb.toFixed(1)} GiB free on the data directory volume; at least ~${minFreeDiskGb} GiB is recommended for PyTorch, the runtime and model weights${
+        check.gpuBackend === "rocm" ? " (the ROCm PyTorch wheel bundles the ROCm libraries)" : ""
+      }.`,
     );
   }
 
@@ -542,30 +641,41 @@ async function ensureMapperatorinatorSource(ctx: SetupContext, force: boolean): 
   removeIfExists(archivePath);
 }
 
-function writeConstraintsFile(layout: RuntimeLayout, manifest: RuntimeManifest): string {
+function writeConstraintsFile(layout: RuntimeLayout, manifest: RuntimeManifest, backend: GpuBackend): string {
+  const torchConfig = manifest.torch.backends[backend];
+  if (!torchConfig) {
+    throw new RuntimeSetupError(`The runtime manifest has no PyTorch configuration for the ${backend} backend.`);
+  }
+  const suffix = torchConfig.localVersion;
   const constraintsPath = path.join(layout.runtimeDir, "torch-constraints.txt");
   writeTextFile(
     constraintsPath,
-    `torch==${manifest.torch.version}+cu130\ntorchaudio==${manifest.torch.torchaudioVersion}+cu130\n`,
+    `torch==${manifest.torch.version}+${suffix}\ntorchaudio==${manifest.torch.torchaudioVersion}+${suffix}\n`,
   );
   return constraintsPath;
 }
 
 async function installTorchAndRequirements(ctx: SetupContext, uv: string): Promise<void> {
   const { layout, manifest } = ctx;
+  const backend = ctx.envCheck.gpuBackend ?? "cuda";
+  const torchConfig = manifest.torch.backends[backend];
+  if (!torchConfig) {
+    throw new RuntimeSetupError(`The runtime manifest has no PyTorch configuration for the ${backend} backend.`, ctx.logPath);
+  }
+  const label = backendLabel(backend);
   const env = uvEnv(layout);
   const torchSpec = `torch==${manifest.torch.version}`;
   const torchaudioSpec = `torchaudio==${manifest.torch.torchaudioVersion}`;
 
   await runSetupStep(
     ctx,
-    "Installing PyTorch with CUDA support",
+    `Installing PyTorch with ${label} support`,
     uv,
-    ["pip", "install", "--python", layout.pythonPath, torchSpec, torchaudioSpec, "--index-url", manifest.torch.indexUrl],
+    ["pip", "install", "--python", layout.pythonPath, torchSpec, torchaudioSpec, "--index-url", torchConfig.indexUrl],
     { env, timeoutMs: 30 * 60 * 1000 },
   );
 
-  const constraints = writeConstraintsFile(layout, manifest);
+  const constraints = writeConstraintsFile(layout, manifest, backend);
   const requirements = path.join(layout.mapperatorinatorDir, "requirements.txt");
   const logStart = `\n[${new Date().toISOString()}] STEP: Installing Mapperatorinator requirements\n`;
   appendFileSync(ctx.logPath, logStart, "utf8");
@@ -582,8 +692,11 @@ async function installTorchAndRequirements(ctx: SetupContext, uv: string): Promi
   if (installResult.cancelled) throw new RuntimeSetupError("Setup was cancelled.", ctx.logPath);
   if (installResult.code !== 0) {
     // uv versions differ in how they treat local-version constraints. Fall back to installing the
-    // requirements normally, then force the CUDA wheels into place so the final environment is correct.
-    logNotice(ctx.logPath, "Requirements install with CUDA constraints failed; retrying without constraints and reinstalling CUDA wheels.");
+    // requirements normally, then force the matching wheels into place so the final environment is correct.
+    logNotice(
+      ctx.logPath,
+      `Requirements install with ${label} constraints failed; retrying without constraints and reinstalling ${label} wheels.`,
+    );
     await runSetupStep(
       ctx,
       "Installing Mapperatorinator dependencies (retry)",
@@ -593,9 +706,9 @@ async function installTorchAndRequirements(ctx: SetupContext, uv: string): Promi
     );
     await runSetupStep(
       ctx,
-      "Reinstalling PyTorch CUDA wheels",
+      `Reinstalling PyTorch ${label} wheels`,
       uv,
-      ["pip", "install", "--python", layout.pythonPath, "--reinstall", torchSpec, torchaudioSpec, "--index-url", manifest.torch.indexUrl],
+      ["pip", "install", "--python", layout.pythonPath, "--reinstall", torchSpec, torchaudioSpec, "--index-url", torchConfig.indexUrl],
       { env, timeoutMs: 30 * 60 * 1000 },
     );
   }
@@ -618,23 +731,33 @@ interface ProbeResult {
   ok: boolean;
   python: string;
   torch?: string;
+  backend?: GpuBackend;
   torchCudaBuild?: string | null;
+  torchHipVersion?: string | null;
+  torchRocmVersion?: string | null;
   cudaAvailable?: boolean;
   cudaDevice?: string;
   cudaCapability?: string;
   bf16Supported?: boolean;
+  devices?: Array<Record<string, unknown>>;
   imports?: Record<string, string>;
   errors?: string[];
 }
 
 async function probeRuntime(ctx: SetupContext): Promise<{ probe: ProbeResult; rawOutput: string }> {
-  await ctx.progress.update("Verifying CUDA and Python imports", {}, true);
+  const expectedBackend = ctx.envCheck.gpuBackend;
+  const label = backendLabel(expectedBackend);
+  await ctx.progress.update(
+    expectedBackend === "cpu" ? "Verifying Python imports" : `Verifying ${label} and Python imports`,
+    {},
+    true,
+  );
   logNotice(ctx.logPath, "STEP: Runtime probe");
   const script = path.join(BUNDLED_PYTHON_DIR, "probe_runtime.py");
   const env = runtimePythonEnv(ctx.layout, ctx.envCheck, ctx.manifest);
   const result = await runCommand({
     command: ctx.layout.pythonPath,
-    args: ["-X", "utf8", script],
+    args: ["-X", "utf8", script, "--expected-backend", expectedBackend ?? "auto"],
     cwd: ctx.layout.mapperatorinatorDir,
     env,
     signal: ctx.signal,
@@ -651,7 +774,7 @@ async function probeRuntime(ctx: SetupContext): Promise<{ probe: ProbeResult; ra
   }
   if (!parsed.ok || result.code !== 0) {
     throw new RuntimeSetupError(
-      `Runtime verification failed: ${(parsed.errors ?? []).join(" ") || "CUDA is unavailable"}`,
+      `Runtime verification failed: ${(parsed.errors ?? []).join(" ") || `${label} is unavailable`}`,
       ctx.logPath,
       result.combinedTail,
     );
@@ -659,9 +782,14 @@ async function probeRuntime(ctx: SetupContext): Promise<{ probe: ProbeResult; ra
   return { probe: parsed, rawOutput: result.stdout };
 }
 
+type RuntimeEnvCheck = Pick<
+  EnvironmentCheck,
+  "ffmpeg" | "gpuBackend" | "selectedAmdGpuIndex" | "amdGpuCount"
+>;
+
 export function runtimePythonEnv(
   layout: RuntimeLayout,
-  envCheck: Pick<EnvironmentCheck, "ffmpeg">,
+  envCheck: RuntimeEnvCheck,
   manifest: RuntimeManifest,
 ): NodeJS.ProcessEnv {
   const ffmpegDir = envCheck.ffmpeg ? path.dirname(envCheck.ffmpeg) : undefined;
@@ -678,6 +806,18 @@ export function runtimePythonEnv(
     MPR_MODEL_VERSION: manifest.mapperatorinator.modelVersion,
   };
   if (process.platform === "win32") env.Path = pathValue;
+  // On machines with an iGPU and a discrete AMD GPU (or multiple AMD GPUs), pin HIP to the
+  // auto-selected device so torch/ROCm ignores unsupported integrated GPUs. An explicit
+  // HIP_VISIBLE_DEVICES from the user's environment always wins.
+  if (
+    envCheck.gpuBackend === "rocm" &&
+    envCheck.amdGpuCount !== undefined &&
+    envCheck.amdGpuCount > 1 &&
+    envCheck.selectedAmdGpuIndex !== undefined &&
+    env.HIP_VISIBLE_DEVICES === undefined
+  ) {
+    env.HIP_VISIBLE_DEVICES = String(envCheck.selectedAmdGpuIndex);
+  }
   return env;
 }
 
@@ -755,7 +895,8 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
   }
 
   try {
-    const readiness = checkRuntimeReady(layout, manifest);
+    const envCheck = checkEnvironment(layout, options.config);
+    const readiness = checkRuntimeReady(layout, manifest, envCheck.gpuBackend);
     if (readiness.ready && readiness.state && !options.repair) {
       if (options.updateYtDlp) {
         const uv = await ensureUv({
@@ -764,7 +905,7 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
           progress,
           signal: options.signal,
           logPath,
-          envCheck: checkEnvironment(layout, options.config),
+          envCheck,
         });
         const state = await updateYtDlpOnly(layout, manifest, uv, readiness.state, progress, options.signal, logPath);
         await progress.update("yt-dlp updated", {}, true);
@@ -789,7 +930,6 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
     }
 
     await progress.update("Checking prerequisites", {}, true);
-    const envCheck = checkEnvironment(layout, options.config);
     const fatalEnvIssues = envCheck.issues.filter((issue) => !issue.startsWith("Plugin option "));
     if (fatalEnvIssues.length) {
       throw new RuntimeSetupError(
@@ -799,7 +939,9 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
     }
     logNotice(
       logPath,
-      `GPU: ${envCheck.gpuName ?? "unknown"} driver ${envCheck.gpuDriver ?? "unknown"}; ffmpeg: ${envCheck.ffmpeg}`,
+      `Backend: ${backendLabel(envCheck.gpuBackend)}; GPU: ${envCheck.gpuName ?? "none"}${
+        envCheck.gpuArch ? ` (${envCheck.gpuArch})` : ""
+      }${envCheck.gpuDriver ? ` driver ${envCheck.gpuDriver}` : ""}; ffmpeg: ${envCheck.ffmpeg}`,
     );
 
     ensureDir(layout.toolsDir);
@@ -867,11 +1009,13 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
     const denoVersion = (await runToolVersion(layout.denoPath, ["--version"])) ?? deno;
 
     const now = new Date().toISOString();
+    const backend = probe.backend ?? envCheck.gpuBackend ?? "cuda";
     const state: RuntimeState = {
       schemaVersion: 1,
       manifestSchemaVersion: manifest.schemaVersion,
       commit: manifest.mapperatorinator.commit,
       model: manifest.mapperatorinator.model,
+      gpuBackend: backend,
       installedAt: now,
       updatedAt: now,
       uvVersion,
@@ -879,6 +1023,8 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
       pythonVersion: probe.python,
       torch: probe.torch ?? "unknown",
       torchCudaBuild: probe.torchCudaBuild ?? null,
+      torchHipVersion: probe.torchHipVersion ?? null,
+      torchRocmVersion: probe.torchRocmVersion ?? null,
       cudaDevice: probe.cudaDevice ?? envCheck.gpuName ?? null,
       cudaCapability: probe.cudaCapability,
       bf16Supported: probe.bf16Supported,
@@ -886,8 +1032,17 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
       imports: probe.imports,
     };
     writeJsonAtomic(layout.statePath, state);
-    logNotice(logPath, `Setup completed successfully: ${JSON.stringify({ torch: state.torch, cuda: state.cudaDevice, ytdlp: ytdlpVersion })}`);
+    logNotice(
+      logPath,
+      `Setup completed successfully: ${JSON.stringify({
+        torch: state.torch,
+        backend: state.gpuBackend,
+        device: state.cudaDevice,
+        ytdlp: ytdlpVersion,
+      })}`,
+    );
     await progress.update("Runtime installed and verified", {}, true);
+    const deviceLabel = state.cudaDevice ?? (backend === "cpu" ? "CPU" : `${backendLabel(backend)} GPU`);
     return {
       ok: true,
       alreadyReady: false,
@@ -895,7 +1050,7 @@ export async function setupRuntime(options: SetupOptions): Promise<SetupResult> 
       logPath,
       warnings: [],
       message:
-        `Runtime installed and verified. PyTorch ${state.torch} (CUDA ${state.torchCudaBuild ?? "?"}) on ${state.cudaDevice ?? "NVIDIA GPU"} using ${state.pythonVersion}; yt-dlp ${state.ytdlpVersion}. ` +
+        `Runtime installed and verified. PyTorch ${state.torch} (${runtimeBuildLabel(state)}) on ${deviceLabel} using ${state.pythonVersion}; yt-dlp ${state.ytdlpVersion}. ` +
         `Model weights (~${manifest.mapperatorinator.model}) are downloaded on first generation.`,
     };
   } catch (error) {
@@ -928,12 +1083,21 @@ export interface RuntimeStatus {
   };
 }
 
+export function runtimeBuildLabel(state: RuntimeState): string {
+  const backend = inferRuntimeBackend(state);
+  if (backend === "cuda") return `CUDA ${state.torchCudaBuild ?? "?"}`;
+  if (backend === "rocm") return `ROCm ${state.torchRocmVersion ?? state.torchHipVersion ?? "?"}`;
+  if (backend === "cpu") return "CPU";
+  return "unknown backend";
+}
+
 export function getRuntimeStatus(config: PluginConfig): RuntimeStatus {
   const manifest = loadManifest();
   const layout = runtimeLayout(config.dataDir);
-  const readiness = checkRuntimeReady(layout, manifest);
   const environment = checkEnvironment(layout, config);
+  const readiness = checkRuntimeReady(layout, manifest, environment.gpuBackend);
   const modelsCached = isModelCached(layout.hfHome, manifest.mapperatorinator.model);
+  const backendNote = environment.gpuBackend ? ` for the ${backendLabel(environment.gpuBackend)} backend` : "";
   return {
     ready: readiness.ready,
     reason: readiness.reason,
@@ -953,7 +1117,7 @@ export function getRuntimeStatus(config: PluginConfig): RuntimeStatus {
       runtimeInstall: !readiness.ready,
       runtimeInstallNote: readiness.ready
         ? "Runtime installed. First generation downloads ~1.7 GB of model weights if they are not cached."
-        : `Runtime is not installed. Call osu_setup to install Python ${manifest.python.mapperatorinator}, PyTorch CUDA, Mapperatorinator, yt-dlp and Deno.`,
+        : `Runtime is not installed. Call osu_setup to install Python ${manifest.python.mapperatorinator}, PyTorch${backendNote}, Mapperatorinator, yt-dlp and Deno.`,
     },
   };
 }

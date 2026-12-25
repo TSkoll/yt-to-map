@@ -14,7 +14,20 @@
   "torch": {
     "version": "2.10.0",
     "torchaudioVersion": "2.10.0",
-    "indexUrl": "https://download.pytorch.org/whl/cu130"
+    "backends": {
+      "cuda": {
+        "indexUrl": "https://download.pytorch.org/whl/cu130",
+        "localVersion": "cu130"
+      },
+      "rocm": {
+        "indexUrl": "https://download.pytorch.org/whl/rocm7.0",
+        "localVersion": "rocm7.0"
+      },
+      "cpu": {
+        "indexUrl": "https://download.pytorch.org/whl/cpu",
+        "localVersion": "cpu"
+      }
+    }
   },
   "uv": {
     "version": "0.14.0",

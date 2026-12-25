@@ -288,14 +288,20 @@ export async function generateMap(rawInput: unknown, options: GenerateMapOptions
   const settings = resolved.settings;
   warnings.push(...resolved.warnings);
 
-  const readiness = checkRuntimeReady(layout, manifest);
+  const envCheck = checkEnvironment(layout, config);
+  const readiness = checkRuntimeReady(layout, manifest, envCheck.gpuBackend);
   if (!readiness.ready) {
     throw new GenerateError(`Runtime is not ready: ${readiness.reason ?? "Run osu_setup."}`);
   }
-  const envCheck = checkEnvironment(layout, config);
   if (!envCheck.ffmpeg || !envCheck.ffprobe) {
     throw new GenerateError(
       "ffmpeg and ffprobe are required to generate maps. Install ffmpeg on PATH or configure ffmpegPath/ffprobePath in plugin options.",
+    );
+  }
+  if (!envCheck.gpuBackend) {
+    const gpuIssues = envCheck.issues.filter((issue) => issue.includes("GPU") || issue.toLowerCase().includes("backend"));
+    throw new GenerateError(
+      `No supported GPU backend is available for generation${gpuIssues.length ? `: ${gpuIssues.join(" ")}` : ". Run osu_status and osu_setup."}`,
     );
   }
   const env = runtimePythonEnv(layout, envCheck, manifest);
@@ -405,10 +411,13 @@ export async function generateMap(rawInput: unknown, options: GenerateMapOptions
     if (inference.exitCode !== 0) {
       let detail = tailLines(inference.stderrTail, 14);
       let hint = "";
-      if (/out of memory|OutOfMemory|CUDA error: out of memory/i.test(inference.stderrTail)) {
+      if (/out of memory|OutOfMemory|CUDA error: out of memory|HIP.*out of memory/i.test(inference.stderrTail)) {
         hint = " The GPU ran out of memory; close other GPU applications and retry.";
       } else if (/CUDA is not available|Found no NVIDIA driver|Torch not compiled with CUDA/i.test(inference.stderrTail)) {
         hint = " PyTorch could not use CUDA. Run osu_setup with repair: true and check the NVIDIA driver.";
+      } else if (/HIP error|ROCm|Torch not compiled with (?:CUDA|ROCm)|no ROCm-capable device/i.test(inference.stderrTail)) {
+        hint =
+          " PyTorch could not use ROCm. Run osu_setup with repair: true and check that the amdgpu kernel driver exposes a supported GPU and /dev/kfd is accessible.";
       }
       throw new GenerateError(
         `Mapperatorinator failed (exit code ${inference.exitCode ?? "unknown"}).${hint}${detail ? `\n${detail}` : ""}\nFull log: ${logPath}`,

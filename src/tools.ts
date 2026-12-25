@@ -214,7 +214,7 @@ export async function registerTools(ctx: Context): Promise<void> {
     editor.add({
       name: "osu_status",
       description:
-        "Check whether the local osu!/Mapperatorinator generator is ready: runtime install, GPU prerequisites (ffmpeg, nvidia-smi), model cache, active defaults profile, and any configuration issues. Read-only and fast. Call this before osu_setup or osu_generate_map when you are unsure about installation or saved defaults.",
+        "Check whether the local osu!/Mapperatorinator generator is ready: runtime install, selected GPU backend (NVIDIA CUDA, AMD ROCm on Linux, or CPU), ffmpeg/ffprobe and other prerequisites, model cache, active defaults profile, and any configuration issues. Read-only and fast. Call this before osu_setup or osu_generate_map when you are unsure about installation or saved defaults.",
       input: { type: "object", properties: {}, additionalProperties: false },
       options: { codemode: true },
       async execute(_input, context) {
@@ -250,7 +250,7 @@ export async function registerTools(ctx: Context): Promise<void> {
     editor.add({
       name: "osu_setup",
       description:
-        "Install or repair the plugin's private Mapperatorinator runtime under its data directory (managed uv, Python 3.13 + PyTorch 2.10 CUDA 13, pinned Mapperatorinator V32, yt-dlp with Deno/JS support). First install downloads several GB and takes minutes; it never modifies system Python. Also use updateYtDlp=true to refresh yt-dlp when YouTube downloads fail. Requires an NVIDIA GPU, ffmpeg/ffprobe, git, tar and roughly 8+ GB free disk.",
+        "Install or repair the plugin's private Mapperatorinator runtime under its data directory (managed uv, Python 3.13 + PyTorch 2.10 for the selected GPU backend: NVIDIA CUDA 13, AMD ROCm on Linux, or CPU when explicitly configured, pinned Mapperatorinator V32, yt-dlp with Deno/JS support). First install downloads several GB and takes minutes; it never modifies system Python. Also use updateYtDlp=true to refresh yt-dlp when YouTube downloads fail. Requires a supported NVIDIA CUDA or AMD ROCm (Linux) GPU, or plugin option gpuBackend set to cpu (very slow), plus ffmpeg/ffprobe, git, tar and roughly 8+ GB free disk (16+ GB for ROCm).",
       input: {
         type: "object",
         properties: {
@@ -363,7 +363,7 @@ export async function registerTools(ctx: Context): Promise<void> {
     editor.add({
       name: "osu_generate_map",
       description:
-        "Generate a local osu! beatmap (.osz) from one YouTube video URL or a local audio file using Mapperatorinator V32. Runs on the local NVIDIA GPU (several minutes; first run downloads ~1.7 GB of model weights) and streams progress; cancellation stops the process tree. Applies personal defaults in this order: explicit request > style-suggested controls > selected saved profile > install options.defaults > built-in. Returns the .osz path, target vs actual star rating, applied descriptors/controls, warnings and logs. It never imports into osu!. Before calling: extract explicit controls from the user's request, resolve style wording with osu_describe_style, and check osu_status (run osu_setup if not ready).",
+        "Generate a local osu! beatmap (.osz) from one YouTube video URL or a local audio file using Mapperatorinator V32. Runs on the local NVIDIA/AMD GPU (or configured CPU backend; several minutes on GPU, much slower on CPU; first run downloads ~1.7 GB of model weights) and streams progress; cancellation stops the process tree. Applies personal defaults in this order: explicit request > style-suggested controls > selected saved profile > install options.defaults > built-in. Returns the .osz path, target vs actual star rating, applied descriptors/controls, warnings and logs. It never imports into osu!. Before calling: extract explicit controls from the user's request, resolve style wording with osu_describe_style, and check osu_status (run osu_setup if not ready).",
       input: generateMapInput,
       options: { codemode: true },
       async execute(input, context) {
